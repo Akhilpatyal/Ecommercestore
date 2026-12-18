@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Introduction from "./Introduction";
 import Google from "./Google";
 import "@fontsource/lato/latin-400.css";
 import "@fontsource/lato/latin-700.css";
@@ -88,17 +89,7 @@ export default function SignIn({
         <div className="luxeArt" aria-hidden="true">
           <span className="luxeFrame" />
         </div>
-        <Link className="luxeHome" aria-label="Mora home" href="/">
-          mora<sup>✳</sup>
-        </Link>
-        <h1 className="luxeHeading">
-          {register ? "Create your Mora account" : "Welcome Back to Mora"}
-        </h1>
-        <div className="luxeBenefits">
-          <Link href="/products">Shop Exclusive Collections</Link>
-          <a href="#access">Track Your Orders</a>
-          <a href="#access">Manage Your Wishlist</a>
-        </div>
+        <Introduction register={register} />
         <section
           id="access"
           className="luxeAccess"

@@ -37,34 +37,179 @@
   mask-composite: intersect;
   z-index: -1;
 }
-.luxeHeading {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  margin: 0;
-}
-.luxeHome,
-.luxeBenefits {
-  position: absolute;
-  color: transparent;
-}
 .luxeHome {
-  left: 5.3%;
-  top: 4%;
-  width: 13.5%;
-  height: 7%;
-  font-size: 0;
+  position: absolute;
+  left: 5.55%;
+  top: 4.35%;
+  color: #08190e;
+  display: flex;
+  align-items: flex-start;
+  font:
+    700 min(5.6cqw, 9cqh)/0.78 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.luxeHome svg {
+  width: 0.35em;
+  height: 0.35em;
+  color: #ac6416;
+  margin-left: 0.055em;
+}
+.luxeIntro {
+  position: absolute;
+  inset: 0 auto 0 6.35%;
+  width: 36%;
+  color: #08190e;
+}
+.luxeKicker,
+.luxeHeading,
+.luxeDescription,
+.luxeRule,
+.luxeBenefits {
+  position: absolute;
+  left: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+.luxeKicker {
+  top: 18.65%;
+  font-size: 1.04cqw;
+  letter-spacing: 0.29em;
+  text-transform: uppercase;
+  color: #73400b;
+}
+.luxeHeading {
+  top: 24%;
+  left: -0.22cqw;
+  font:
+    600 min(5.3cqw, 8.8cqh)/0.98 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.043em;
+}
+.luxeLine {
+  display: block;
+  overflow: clip;
+  padding: 0.1em 0.12em;
+  margin: -0.1em -0.12em;
+}
+.luxeHeading em {
+  font-size: 1.08em;
+  margin-top: -0.22em;
+}
+.luxeRule {
+  top: 42.9%;
+  left: 0.15cqw;
+  background: #bc8637;
+  height: 0.38cqh;
+  width: 6.1cqw;
+  transform-origin: left;
+}
+.luxeDescription {
+  top: 46.45%;
+  font:
+    italic min(1.66cqw, 2.85cqh)/1.28 Georgia,
+    serif;
+  letter-spacing: -0.018em;
 }
 .luxeBenefits {
-  left: 6.5%;
-  top: 55.6%;
-  width: 19%;
-  height: 14.8%;
+  top: 56.25%;
+  left: 0.45cqw;
   display: grid;
-  grid-template-rows: repeat(3, 1fr);
-  font-size: 0;
+  gap: 1.5cqh;
+  font-size: min(1.275cqw, 2.15cqh);
+  letter-spacing: -0.022em;
+}
+.luxeBenefits a {
+  display: flex;
+  gap: 1.36em;
+  align-items: center;
+  width: fit-content;
+}
+.luxeBenefits svg {
+  height: 3.4cqh;
+  width: 2.23cqw;
+  color: #684008;
+}
+.luxeBenefits a:hover {
+  text-decoration: underline;
+  text-decoration-color: #976127;
+  text-underline-offset: 0.26em;
+}
+.revealPart {
+  display: inline-block;
+}
+@keyframes moraWord {
+  from {
+    opacity: 0;
+    transform: translateY(105%) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+@keyframes moraRule {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes moraSpark {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luxeHome .revealPart,
+  .luxeHeading .revealPart {
+    animation: moraWord 0.64s cubic-bezier(0.19, 1, 0.22, 1)
+      calc(var(--step) * 83ms) backwards;
+  }
+  .luxeHome svg {
+    animation: moraSpark 0.65s 0.29s ease-out backwards;
+  }
+  .luxeIntro .luxeKicker {
+    animation: luxeRise 0.48s ease-out 0.15s backwards;
+  }
+  .luxeIntro .luxeRule {
+    animation: moraRule 0.56s ease-out 0.55s backwards;
+  }
+  .luxeDescription .revealPart,
+  .luxeBenefits a {
+    animation: luxeRise 0.44s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.22s + var(--step) * 48ms) backwards;
+  }
+  .luxeBenefits a:focus-visible,
+  .luxeHome:focus-visible .revealPart {
+    animation: none;
+  }
+}
+@media (max-width: 960px), (max-aspect-ratio: 11/10) {
+  .luxeIntro {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .luxeKicker,
+  .luxeRule,
+  .luxeDescription,
+  .luxeBenefits {
+    display: none;
+  }
+  .luxeHome svg {
+    transform: translateY(-8px);
+  }
 }
 .luxeAccess {
   position: absolute;
@@ -358,9 +503,10 @@
     border-radius: 100px;
     padding: 0 10px;
   }
-  .luxeHome sup {
+  .luxeHome svg {
     color: #ae6514;
-    font: 17px Georgia;
+    width: 16px;
+    height: 16px;
     transform: translateY(-8px);
   }
   .luxeBenefits {
@@ -400,18 +546,15 @@
   .luxeScene {
     --panel-scale: 0.85;
   }
-  .luxeArt::before,
+  .luxeArt {
+    background-image: url("/mora-studio.png");
+  }
   .luxeFrame {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     mask: url("/mora-panel-mask.svg") center/100% 100% no-repeat;
-  }
-  .luxeArt::before {
-    background:
-      radial-gradient(ellipse at 63% 29%, #274731, transparent 38%),
-      linear-gradient(133deg, #203623 49%, #102a1a 69%, #071e13 85%);
   }
   .luxeFrame {
     background: url("/mora-luxe.png") center/100% 100% no-repeat;
@@ -453,10 +596,6 @@
 }
 .luxeAccess[data-mode="staff"] .luxeSubmit {
   height: 18%;
-}
-.luxeHome:hover,
-.luxeBenefits a:hover {
-  box-shadow: 0 1px #995b1e;
 }
 @media (max-width: 960px), (max-aspect-ratio: 11/10) {
   .luxeArt {
