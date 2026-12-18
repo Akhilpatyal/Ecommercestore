@@ -168,7 +168,10 @@ export async function POST(req) {
       const key = verifyStaff(user, body.staffCode);
       if (!key)
         return reply(
-          { error: "A valid staff authenticator code is required." },
+          {
+            error: "Enter your staff authenticator code.",
+            staffRequired: true,
+          },
           401,
         );
       const consumed = await prisma.loginWindow.createMany({
@@ -217,7 +220,7 @@ export async function POST(req) {
       secure:
         process.env.APP_ORIGIN?.startsWith("https://") ||
         req.nextUrl.protocol === "https:",
-      maxAge: 604800,
+      ...(body.remember === false ? {} : { maxAge: 604800 }),
     });
     return res;
   }

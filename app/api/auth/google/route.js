@@ -19,12 +19,17 @@ export async function POST(req) {
   const { url, verifier } = beginGoogle(config, sessionKey(req.cookies), link);
   const response = NextResponse.json({ url });
   response.headers.set("Cache-Control", "private, no-store");
-  response.cookies.set("mora_google", verifier, {
-    path: "/api/auth/google/callback",
-    httpOnly: true,
-    secure: config.origin.startsWith("https:"),
-    sameSite: "lax",
-    maxAge: 600,
-  });
+  response.cookies.set(
+    "mora_google",
+    (req.nextUrl.searchParams.get("temporary") === "1" ? "temp." : "") +
+      verifier,
+    {
+      path: "/api/auth/google/callback",
+      httpOnly: true,
+      secure: config.origin.startsWith("https:"),
+      sameSite: "lax",
+      maxAge: 600,
+    },
+  );
   return response;
 }

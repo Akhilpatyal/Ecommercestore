@@ -1,0 +1,472 @@
+.luxe {
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #092a1e;
+  font-family: "Lato", Arial, sans-serif;
+  color: #140f08;
+}
+.luxeScene {
+  position: relative;
+  width: 100%;
+  max-width: max(180svh, 1250px);
+  height: max(695px, 100svh, 55.55vw);
+  container-type: size;
+  isolation: isolate;
+}
+.luxeArt {
+  position: absolute;
+  inset: 0;
+  background: url("/mora-luxe.png") center/100% 100% no-repeat;
+  z-index: -2;
+}
+.luxeScene:before {
+  content: "";
+  position: absolute;
+  inset: 18.2% 8.9% 19% 53%;
+  background: radial-gradient(
+    ellipse at 55% 32%,
+    #fcf5ec,
+    #f8efe5 68%,
+    #f5e9dc
+  );
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 5%, #000 96%, transparent);
+  mask-composite: intersect;
+  z-index: -1;
+}
+.luxeHeading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+.luxeHome,
+.luxeBenefits {
+  position: absolute;
+  color: transparent;
+}
+.luxeHome {
+  left: 5.3%;
+  top: 4%;
+  width: 13.5%;
+  height: 7%;
+  font-size: 0;
+}
+.luxeBenefits {
+  left: 6.5%;
+  top: 55.6%;
+  width: 19%;
+  height: 14.8%;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  font-size: 0;
+}
+.luxeAccess {
+  position: absolute;
+  left: 56.54%;
+  width: 30.73%;
+  top: 22.17%;
+  height: 55.35%;
+  font-size: min(1.3cqw, 2.08cqh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  --green: #002b1e;
+  --line: #bcaf9e;
+}
+.luxeAccess button,
+.luxeAccess a,
+.luxeOptions label {
+  transition:
+    background 0.18s,
+    box-shadow 0.18s,
+    filter 0.18s;
+  cursor: pointer;
+}
+.luxeAccess button:hover {
+  filter: brightness(1.1);
+}
+.luxeTabs {
+  display: flex;
+  margin: 0 auto;
+  height: 9.75%;
+  width: 88%;
+  border: 1px solid #b7a997;
+  border-radius: 60px;
+}
+.luxeTabs button {
+  width: 50%;
+  border-radius: 60px;
+  letter-spacing: -0.025em;
+  color: #0a0b09;
+}
+.luxeTabs [aria-pressed="true"],
+.luxeAccess .luxeSubmit {
+  background: linear-gradient(125deg, #003222, #002519);
+  color: white;
+  box-shadow:
+    0 0.32em 0.65em #75451336,
+    inset 0 1px 5px #0006;
+  font-weight: 700;
+}
+.luxeTabs [aria-pressed="true"] {
+  outline: 1px solid var(--green);
+}
+.luxeAccess .googleAction {
+  height: 12%;
+  margin-top: 3.95cqh;
+}
+.luxeAccess .googleAction button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  border-radius: 80px;
+  background: #fdf8f2e6;
+  border: 1px solid white;
+  box-shadow:
+    0 0.3em 0.55em #75451330,
+    0 0 0 1px #ae8b6038;
+  width: 100%;
+  height: 100%;
+  font-size: 1.13em;
+  font-weight: 700;
+  letter-spacing: -0.019em;
+  color: #070908;
+}
+.googleAction svg {
+  width: 1.65em;
+  height: 1.65em;
+}
+.luxeDivider {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  font-size: 0.88em;
+  justify-content: center;
+  white-space: nowrap;
+  color: #402b10;
+  margin: 1.65cqh 0 1.05cqh;
+}
+.luxeDivider:before,
+.luxeDivider:after {
+  content: "";
+  height: 1px;
+  background: #d8c6b2;
+  flex: 1;
+}
+.luxe .luxeForm {
+  height: 56.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+}
+.luxeField {
+  display: flex;
+  align-items: center;
+  height: 20.95%;
+  border: 1px solid var(--line);
+  border-radius: 0.86em;
+  background: #fffaf443;
+  padding: 0 0.9em 0 1em;
+  gap: 1.04em;
+  box-shadow: inset 0 0 1px 1px #fff7;
+}
+.luxeField:focus-within {
+  border-color: #125643;
+  box-shadow: 0 0 0 2px #0c473017;
+}
+.luxeField svg,
+.luxeSubmit svg {
+  flex: none;
+  width: 1.43em;
+  height: 1.43em;
+}
+.luxeField button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding-inline: 0.4em;
+  margin-right: -0.4em;
+}
+.luxeField input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: #241f19;
+}
+.luxeField input::placeholder {
+  color: #403b35;
+  opacity: 1;
+}
+.luxeOptions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.94em;
+  letter-spacing: -0.016em;
+  margin-top: 1.6cqh;
+  margin-bottom: 2.2cqh;
+}
+.luxeOptions label {
+  display: flex;
+  align-items: center;
+  gap: 0.62em;
+  position: relative;
+}
+.luxeOptions input {
+  position: absolute;
+  width: 1.43em;
+  height: 1.43em;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.luxeOptions input:focus-visible + span {
+  outline: 2px solid #b27420;
+  outline-offset: 3px;
+}
+.luxeOptions span {
+  width: 1.43em;
+  height: 1.43em;
+  display: grid;
+  place-items: center;
+  border-radius: 0.27em;
+  border: 1px solid #735d41;
+  color: transparent;
+}
+.luxeOptions svg {
+  width: 80%;
+  stroke-width: 2.5;
+}
+.luxeOptions :checked + span {
+  background: #002c1f;
+  color: white;
+  border-color: #001f13;
+  box-shadow: inset 0 1px 3px #0006;
+}
+.luxeOptions a {
+  color: #00291c;
+  font-weight: 700;
+}
+.luxeOptions a:hover {
+  text-decoration: underline;
+}
+.luxeAccess .luxeSubmit {
+  width: 100%;
+  height: 22%;
+  justify-content: center;
+  gap: 0.68em;
+  font-size: 1.34em;
+  letter-spacing: -0.02em;
+  border: 2px solid #ce923a;
+  padding: 0;
+  background: linear-gradient(120deg, #00281b, #001f16);
+  box-shadow:
+    0 0.4em 0.7em #75451338,
+    inset 0 0 0.38em #0004;
+}
+.luxeSubmit svg {
+  width: 1em;
+  height: 1em;
+}
+.luxeAccess[data-mode="register"] .luxeForm,
+.luxeAccess[data-mode="staff"] .luxeForm {
+  height: 64%;
+}
+.luxeAccess[data-mode="register"] .googleAction {
+  margin-top: 1.6cqh;
+  height: 10%;
+}
+.luxeAccess[data-mode="register"] .luxeDivider {
+  margin: 1cqh 0;
+}
+.luxeAccess[data-mode="register"] .luxeOptions {
+  margin: 0.4em 0;
+}
+.luxeAccess[data-mode="register"] .luxeField,
+.luxeAccess[data-mode="register"] .luxeSubmit {
+  height: 17%;
+}
+.luxeAccess:not(:has(.googleAction)) {
+  justify-content: space-evenly;
+}
+.luxeNotice,
+.googleAction [role="alert"] {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #173c2b;
+  padding: 12px 20px;
+  border-radius: 14px;
+  max-width: 94vw;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+  box-shadow: 0 4px 15px #0003;
+  z-index: 2;
+}
+.luxeNotice button {
+  font-size: 24px;
+}
+@media (max-width: 960px), (max-aspect-ratio: 11/10) {
+  .luxeScene {
+    height: max(720px, 100svh);
+    max-width: 650px;
+  }
+  .luxeArt {
+    background-size: 221% 100%;
+    background-position: 90% 50%;
+  }
+  .luxeScene:before {
+    inset: 18.2% 8% 19%;
+    mask-image: linear-gradient(transparent, #000 5%, #000 96%, transparent);
+  }
+  .luxeAccess {
+    left: 12%;
+    width: 76%;
+    font-size: clamp(14px, 4.1cqw, 19px);
+  }
+  .luxeHome {
+    color: #002b1e;
+    font: bold 36px Georgia;
+    letter-spacing: -0.07em;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    text-align: center;
+    background: #fbf3e9;
+    box-shadow: 0 0 12px 7px #fbf3e9;
+    display: flex;
+    align-items: center;
+    border-radius: 100px;
+    padding: 0 10px;
+  }
+  .luxeHome sup {
+    color: #ae6514;
+    font: 17px Georgia;
+    transform: translateY(-8px);
+  }
+  .luxeBenefits {
+    display: none;
+  }
+  .luxeTabs {
+    width: 98%;
+  }
+  .luxeAccess .googleAction {
+    margin-top: 2.4cqh;
+  }
+  .luxeOptions {
+    font-size: clamp(11px, 3.42cqw, 16px);
+  }
+  .luxeField {
+    padding-inline: 0.65em;
+    gap: 0.62em;
+  }
+  .luxeField input {
+    font-size: 16px;
+  }
+  .luxeField svg {
+    width: 1.25em;
+  }
+  .luxeAccess .googleAction button {
+    font-size: 1.04em;
+  }
+  .luxeAccess[data-mode="register"] .luxeForm {
+    height: 65%;
+  }
+  .luxeAccess[data-mode="register"] .luxeField input {
+    font-size: 14px;
+  }
+}
+@media (min-width: 961px) and (min-aspect-ratio: 11/10) {
+  .luxeAccess {
+    font-size: clamp(14px, 1.3cqw, 2.25cqh);
+  }
+}
+.luxeField button:focus-visible,
+.luxeAccess button:focus-visible {
+  outline-offset: 2px;
+}
+.luxeAccess .luxeTabs button:focus-visible {
+  outline: 3px solid #ae6514;
+}
+.luxeAccess .luxeTabs button:not([aria-pressed="true"]) {
+  box-shadow: none;
+}
+.luxeOptions input {
+  font-size: inherit;
+}
+.luxeAccess[data-mode="staff"] .luxeForm {
+  height: 72%;
+}
+.luxeAccess[data-mode="staff"] .luxeField {
+  height: 17%;
+}
+.luxeAccess[data-mode="staff"] .luxeSubmit {
+  height: 18%;
+}
+.luxeHome:hover,
+.luxeBenefits a:hover {
+  box-shadow: 0 1px #995b1e;
+}
+@media (max-width: 960px), (max-aspect-ratio: 11/10) {
+  .luxeArt {
+    background-size: 230% 100%;
+    background-position: 88.7% 50%;
+  }
+  .luxeScene:before {
+    inset: 18.2% 6.5% 19%;
+  }
+  .luxeAccess {
+    left: 10%;
+    width: 80%;
+  }
+  .luxeOptions {
+    font-size: clamp(12px, 3.55cqw, 16px);
+  }
+  .luxeAccess[data-mode="register"] .luxeField input {
+    font-size: 16px;
+  }
+  .luxeAccess[data-mode="register"] .luxeField input::placeholder {
+    font-size: 13px;
+  }
+}
+@media (forced-colors: active) {
+  .luxeHome,
+  .luxeBenefits {
+    color: CanvasText;
+    font-size: 16px;
+  }
+  .luxeHeading {
+    position: absolute;
+    clip-path: none;
+    top: 14%;
+    width: auto;
+    height: auto;
+    left: 10%;
+    font-size: 22px;
+  }
+  .luxeOptions input {
+    opacity: 1;
+  }
+  .luxeArt {
+    display: none;
+  }
+}

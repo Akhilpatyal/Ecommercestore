@@ -37,7 +37,9 @@ export async function GET(req) {
     return res;
   }
   try {
-    const verifier = req.cookies.get("mora_google")?.value;
+    const cookie = req.cookies.get("mora_google")?.value;
+    const temporary = cookie?.startsWith("temp.");
+    const verifier = temporary ? cookie.slice(5) : cookie;
     if (!verifier || !/^[-\w]{43}$/.test(verifier)) return finish("failed");
     const member = await currentUser(req.cookies);
     const previous = sessionKey(req.cookies);
@@ -76,7 +78,7 @@ export async function GET(req) {
       httpOnly: true,
       sameSite: "lax",
       secure,
-      maxAge: 604800,
+      ...(temporary ? {} : { maxAge: 604800 }),
     });
     return res;
   } catch {

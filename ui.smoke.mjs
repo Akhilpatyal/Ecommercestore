@@ -78,7 +78,7 @@ try {
   await page.setViewportSize({ width: 375, height: 840 });
   await page.getByLabel("Slide 2").click();
   await page.getByLabel("Account", { exact: true }).click();
-  await page.getByText("New to Mora? Create account").click();
+  await page.getByRole("button",{name:"Create Account",exact:true}).click();
   await page.fill("[name=name]", "Mora QA");
   await page.fill("[name=email]", email);
   await page.fill("[name=password]", password);
