@@ -1,4 +1,5 @@
 "use client";
+import { photoUrl } from "../lib/photo-url.mjs";
 import { useCompare, CompareBar, Watch, History } from "./Discovery";
 import { Estimate, Action } from "./Commerce";
 import Image from "next/image";
@@ -46,7 +47,7 @@ function Pack({ name }) {
     </div>
   );
 }
-function ProductPhoto({ product, index = 0 }) {
+function ProductPhoto({ product, index = 0, size = 1200 }) {
   const [broken, setBroken] = useState(false);
   if (broken || !product.images?.[index]) return <Pack name={product.name} />;
   return (
@@ -55,7 +56,7 @@ function ProductPhoto({ product, index = 0 }) {
       width={680}
       height={680}
       alt={product.name + " · " + (index + 1)}
-      src={product.images[index]}
+      src={photoUrl(product.images[index], size)}
       referrerPolicy="no-referrer"
       onError={() => setBroken(true)}
     />
@@ -116,7 +117,7 @@ function Gallery({ product }) {
                   aria-pressed={i === index}
                   onClick={() => setIndex(i)}
                 >
-                  <ProductPhoto product={product} index={i} />
+                  <ProductPhoto product={product} index={i} size={160} />
                 </button>
               ))}
             </div>
@@ -130,7 +131,12 @@ function Gallery({ product }) {
               ×
             </button>
             <div className="art">
-              <ProductPhoto key={index} product={product} index={index} />
+              <ProductPhoto
+                size={2000}
+                key={index}
+                product={product}
+                index={index}
+              />
             </div>
           </dialog>
         </>
@@ -394,7 +400,7 @@ export default function Store({ selected, catalog }) {
                 <Icon name="heart" filled={account?.saved.includes(p.id)} />
               </button>
               {selected ? (
-                <Gallery key={p.id} product={p} />
+                <Gallery key={p.id} product={p} size={640} />
               ) : (
                 <Link
                   className="art"

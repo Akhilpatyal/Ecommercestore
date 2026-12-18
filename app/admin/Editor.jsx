@@ -1,4 +1,5 @@
 "use client";
+import Photos, { savePhotos } from "./Photos";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 export default function Editor({ product: p, history = [] }) {
@@ -6,6 +7,9 @@ export default function Editor({ product: p, history = [] }) {
     router = useRouter();
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const [photos, setPhotos] = useState([]),
+    [progress, setProgress] = useState(""),
+    [session, setSession] = useState(0);
   async function submit(e) {
     e.preventDefault();
     setBusy(true);
@@ -18,7 +22,32 @@ export default function Editor({ product: p, history = [] }) {
       published: form.has("published"),
       inStock: form.has("inStock"),
     };
+    const links = body.images
+      .split(/\r?\n/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+    if (
+      links.length + photos.length > 6 ||
+      links.some(
+        (x) =>
+          !URL.canParse(x) ||
+          new URL(x).protocol !== "https:" ||
+          new URL(x).username ||
+          new URL(x).password ||
+          x.length > 1500,
+      )
+    ) {
+      setBusy(false);
+      return setError("Use up to six photos total with valid HTTPS links.");
+    }
     try {
+      const uploaded = await savePhotos(photos, setProgress).catch((err) => {
+        setError(err.message);
+        return null;
+      });
+      if (uploaded === null) return;
+      body.images = [uploaded, ...links].filter(Boolean).join("\n");
+      setProgress("Saving…");
       const res = await fetch("/api/admin/products", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -31,6 +60,7 @@ export default function Editor({ product: p, history = [] }) {
     } catch {
       setError("Save failed. Reload to check the latest stock.");
     } finally {
+      setProgress("");
       setBusy(false);
     }
   }
@@ -40,15 +70,26 @@ export default function Editor({ product: p, history = [] }) {
         className={p ? "add" : "pill"}
         onClick={() => {
           setError("");
+          setSession((v) => v + 1);
+          setPhotos((p?.images || []).map((url, i) => ({ key: i, url })));
           dialog.current.querySelector("form").reset();
           dialog.current.showModal();
         }}
       >
         {p ? "Edit" : "Add product"}
       </button>
-      <dialog ref={dialog} className="editor" aria-label="Product editor">
+      <dialog
+        onCancel={(e) => {
+          if (busy) e.preventDefault();
+        }}
+        onClose={() => setPhotos([])}
+        ref={dialog}
+        className="editor"
+        aria-label="Product editor"
+      >
         <button
           className="close"
+          disabled={busy}
           aria-label="Close editor"
           onClick={() => dialog.current.close()}
         >
@@ -135,10 +176,12 @@ export default function Editor({ product: p, history = [] }) {
               defaultValue={p?.description}
             />
           </label>
-          <label className="wide">
-            Product photos · up to six HTTPS URLs, one per line
-            <textarea name="images" defaultValue={p?.images.join("\n")} />
-          </label>
+          <Photos
+            key={session}
+            busy={busy}
+            photos={photos}
+            setPhotos={setPhotos}
+          />
           <label className="wide">
             Reason for change
             <input
@@ -154,7 +197,7 @@ export default function Editor({ product: p, history = [] }) {
             </p>
           )}
           <button className="pill wide" disabled={busy}>
-            Save product
+            {progress || "Save product"}
           </button>
         </form>
         {!!history.length && (

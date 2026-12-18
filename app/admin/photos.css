@@ -1,0 +1,68 @@
+.editor .photoPanel {
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.photoPanel legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.photoDrop {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  background: #f2f6f0;
+  color: #245744;
+  padding: 18px 6px;
+  border: 1px dashed #729682;
+  border-radius: 12px;
+}
+.photoDrop[data-active="true"],
+.photoDrop:hover {
+  background: #e2efdf;
+}
+.photoDrop small {
+  font-size: 12px;
+}
+.photoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.photoRow img {
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--tone);
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+.photoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+.photoActions button {
+  font-size: 13px;
+  border-radius: 8px;
+  background: var(--tone);
+  padding: 7px 10px;
+}
+.photoActions button:hover {
+  background: #e2efdf;
+}
+.photoActions button:last-child,
+.photoPanel [role="alert"] {
+  color: var(--accent);
+}
+.photoPanel details {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+.photoPanel summary {
+  cursor: pointer;
+}

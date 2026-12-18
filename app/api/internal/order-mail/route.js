@@ -4,8 +4,16 @@ import { prisma } from "../../../../lib/prisma";
 import { mailConfig } from "../../../../lib/mail.mjs";
 import { deliverDue } from "../../../../lib/order-mail.mjs";
 
+export async function GET(request) {
+  if (request.method !== "GET") return new Response(null, { status: 405 });
+  return run(request, process.env.CRON_SECRET);
+}
+
 export async function POST(request) {
-  const secret = process.env.ORDER_MAIL_SECRET;
+  return run(request, process.env.ORDER_MAIL_SECRET);
+}
+
+async function run(request, secret) {
   const auth = Buffer.from(request.headers.get("authorization") || "");
   const expected = Buffer.from("Bearer " + secret);
   if (
