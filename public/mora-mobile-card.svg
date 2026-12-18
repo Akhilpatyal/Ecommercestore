@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 710" preserveAspectRatio="none">
+<defs>
+ <radialGradient id="paper" cx=".46" cy=".41" r=".79">
+ <stop stop-color="#fff6e9"/><stop offset="1" stop-color="#fce9d4"/>
+ </radialGradient>
+ <linearGradient id="gold"><stop stop-color="#a25a0b"/><stop offset=".21" stop-color="#d28c34"/><stop offset=".52" stop-color="#945408"/><stop offset=".78" stop-color="#ffca86"/><stop offset="1" stop-color="#ad6816"/></linearGradient>
+ <path id="frame" d="M296 1 C216 1 202 51 144 51 H80 Q54 51 43 73 Q39 84 27 90 Q1 99 1 132 V632 Q1 662 28 672 Q39 675 46 686 Q56 709 85 709 H507 Q534 709 548 686 Q554 675 566 671 Q591 661 591 632 V132 Q591 101 566 90 Q554 85 548 73 Q538 51 512 51 H448 C389 51 375 1 296 1Z"/>
+</defs>
+<use href="#frame" fill="url(#paper)" stroke="#fffaf3" stroke-width="2"/>
+<use href="#frame" transform="translate(9 9) scale(.9696 .97465)" fill="none" stroke="#fff" stroke-width="4"/>
+<use href="#frame" transform="translate(9 9) scale(.9696 .97465)" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+<g stroke="url(#gold)" fill="none" stroke-width="1.45">
+<path d="M296 38v40M277 58h38M285 47l22 22M285 69l22-22"/>
+<path d="M188 660H269C285 660 284 649 296 660S307 660 323 660H404M269 660C283 660 284 671 296 660S310 660 323 660M296 651l4 9-4 9-4-9Z"/>
+</g></svg>

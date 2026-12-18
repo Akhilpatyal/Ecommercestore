@@ -193,24 +193,6 @@
     animation: none;
   }
 }
-@media (max-width: 960px), (max-aspect-ratio: 11/10) {
-  .luxeIntro {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    overflow: hidden;
-  }
-  .luxeKicker,
-  .luxeRule,
-  .luxeDescription,
-  .luxeBenefits {
-    display: none;
-  }
-  .luxeHome svg {
-    transform: translateY(-8px);
-  }
-}
 .luxeAccess {
   position: absolute;
   left: 56.54%;
@@ -469,79 +451,7 @@
 .luxeNotice button {
   font-size: 24px;
 }
-@media (max-width: 960px), (max-aspect-ratio: 11/10) {
-  .luxeScene {
-    height: max(720px, 100svh);
-    max-width: 650px;
-  }
-  .luxeArt {
-    background-size: 221% 100%;
-    background-position: 90% 50%;
-  }
-  .luxeScene:before {
-    inset: 18.2% 8% 19%;
-    mask-image: linear-gradient(transparent, #000 5%, #000 96%, transparent);
-  }
-  .luxeAccess {
-    left: 12%;
-    width: 76%;
-    font-size: clamp(14px, 4.1cqw, 19px);
-  }
-  .luxeHome {
-    color: #002b1e;
-    font: bold 36px Georgia;
-    letter-spacing: -0.07em;
-    top: 12%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: auto;
-    text-align: center;
-    background: #fbf3e9;
-    box-shadow: 0 0 12px 7px #fbf3e9;
-    display: flex;
-    align-items: center;
-    border-radius: 100px;
-    padding: 0 10px;
-  }
-  .luxeHome svg {
-    color: #ae6514;
-    width: 16px;
-    height: 16px;
-    transform: translateY(-8px);
-  }
-  .luxeBenefits {
-    display: none;
-  }
-  .luxeTabs {
-    width: 98%;
-  }
-  .luxeAccess .googleAction {
-    margin-top: 2.4cqh;
-  }
-  .luxeOptions {
-    font-size: clamp(11px, 3.42cqw, 16px);
-  }
-  .luxeField {
-    padding-inline: 0.65em;
-    gap: 0.62em;
-  }
-  .luxeField input {
-    font-size: 16px;
-  }
-  .luxeField svg {
-    width: 1.25em;
-  }
-  .luxeAccess .googleAction button {
-    font-size: 1.04em;
-  }
-  .luxeAccess[data-mode="register"] .luxeForm {
-    height: 65%;
-  }
-  .luxeAccess[data-mode="register"] .luxeField input {
-    font-size: 14px;
-  }
-}
-@media (min-width: 961px) and (min-aspect-ratio: 11/10) {
+@media (min-width: 961px) and (aspect-ratio > 11/10) {
   /* The frame and the controls share a center in the 1536 x 1024 illustration. */
   .luxeScene {
     --panel-scale: 0.85;
@@ -598,25 +508,204 @@
   height: 18%;
 }
 @media (max-width: 960px), (max-aspect-ratio: 11/10) {
-  .luxeArt {
-    background-size: 230% 100%;
-    background-position: 88.7% 50%;
+  .luxeScene {
+    --card-width: min(92cqw, max(352px, 57.8cqw));
+    --card-height: max(464px, 46.1cqh);
+    height: max(880px, 100svh, min(150vw, 1536px));
+    max-width: 1024px;
   }
-  .luxeScene:before {
-    inset: 18.2% 6.5% 19%;
+  .luxeArt {
+    background: url("/mora-mobile.png") center/100% 100% no-repeat;
+  }
+  .luxeScene::before {
+    content: none;
+  }
+  .luxeHome {
+    top: 3.95%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: max(48px, 10.4cqw);
+    line-height: 0.8;
+    color: #052619;
+  }
+  .luxeIntro {
+    inset: 0;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+    color: #052619;
+  }
+  .luxeKicker,
+  .luxeHeading,
+  .luxeDescription {
+    left: 0;
+    width: 100%;
+  }
+  .luxeKicker {
+    top: 9.75%;
+    font-size: max(10px, 1.82cqw);
+    letter-spacing: 0.295em;
+  }
+  .luxeRule {
+    top: 13.1%;
+    width: 7.45%;
+    height: max(2px, 0.22cqh);
+    left: 46.275%;
+    transform-origin: center;
+  }
+  .luxeHeading {
+    top: 14.35%;
+    font-size: clamp(40px, 8.6cqw, 5.5cqh);
+    line-height: 0.95;
+  }
+  .luxeHeading em {
+    font-size: 1.04em;
+    margin-top: -0.21em;
+  }
+  .luxeDescription {
+    top: 24.6%;
+    font-size: max(16px, 2.69cqw);
+    line-height: 1.23;
+    letter-spacing: -0.018em;
+  }
+  .luxeLine {
+    margin-inline: 0;
+  }
+  .luxeBenefits {
+    display: none;
   }
   .luxeAccess {
-    left: 10%;
-    width: 80%;
+    left: calc((100% - var(--card-width)) / 2);
+    top: min(30.8%, calc(80.6% - var(--card-height)));
+    width: var(--card-width);
+    height: var(--card-height);
+    padding: calc(var(--card-height) * 0.156) calc(var(--card-width) * 0.099)
+      calc(var(--card-height) * 0.14);
+    font-size: clamp(16px, 1.96cqw, 21px);
+  }
+  .luxeAccess:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/mora-mobile-card.svg") center/100% 100% no-repeat;
+    filter: drop-shadow(0 1.7cqh 1.65cqh #713b1040);
+  }
+  .luxeTabs {
+    width: 94%;
+    height: 10.8%;
+  }
+  .luxeAccess .googleAction {
+    height: 12.5%;
+    margin-top: 1.85cqh;
+  }
+  .luxeDivider {
+    margin: 0.8cqh 0 0.5cqh;
+  }
+  .luxe .luxeForm {
+    height: 56.2%;
+  }
+  .luxeField {
+    height: 21%;
+    gap: 1em;
   }
   .luxeOptions {
-    font-size: clamp(12px, 3.55cqw, 16px);
+    margin: 0.3cqh 0.4cqw 0.65cqh;
+    font-size: 0.94em;
   }
-  .luxeAccess[data-mode="register"] .luxeField input {
+  .luxeAccess .luxeSubmit {
+    width: 97%;
+    align-self: center;
+    height: 22.8%;
+  }
+  .luxeAccess[data-mode="register"] .luxeForm {
+    height: 65%;
+  }
+  .luxeAccess[data-mode="register"] .googleAction {
+    margin-top: 0.45cqh;
+    height: 11.8%;
+  }
+  .luxeAccess[data-mode="register"] .luxeDivider {
+    margin: 0;
+  }
+  .luxeAccess[data-mode="register"] .luxeField,
+  .luxeAccess[data-mode="register"] .luxeSubmit {
+    height: 18%;
+  }
+}
+@media (max-width: 760px) {
+  .luxeScene {
+    --card-width: min(92cqw, max(355px, 68cqw));
+  }
+  .luxeHome {
+    top: 3%;
+    font-size: clamp(46px, 12cqw, 7cqh);
+  }
+  .luxeKicker {
+    top: 9%;
+    font-size: clamp(9px, 2.45cqw, 1.45cqh);
+  }
+  .luxeRule {
+    top: 11.65%;
+    width: 10%;
+    left: 45%;
+  }
+  .luxeHeading {
+    top: 13%;
+    font-size: min(10.45cqw, 4.55cqh);
+  }
+  .luxeDescription {
+    top: 22.15%;
+    font-size: min(4.2cqw, 1.8cqh);
+  }
+  .luxeAccess {
+    padding: calc(var(--card-height) * 0.145) calc(var(--card-width) * 0.064)
+      calc(var(--card-height) * 0.125);
+  }
+  .luxeAccess .googleAction {
+    margin-top: 0.75cqh;
+    height: 13.3%;
+  }
+  .luxeTabs {
+    height: 12%;
+    width: 96%;
+    font-size: 0.92em;
+  }
+  .luxeDivider {
+    margin: 0.35cqh 0;
+    font-size: 0.84em;
+  }
+  .luxeField {
+    height: 23%;
+    gap: 0.68em;
+    padding-inline: 0.8em;
+  }
+  .luxeField svg {
+    width: 1.25em;
+  }
+  .luxeField input {
     font-size: 16px;
   }
   .luxeAccess[data-mode="register"] .luxeField input::placeholder {
-    font-size: 13px;
+    font-size: min(3.5cqw, 13px);
+  }
+  .luxeOptions {
+    font-size: clamp(12px, 3.55cqw, 14px);
+    margin: 0;
+  }
+  .luxeAccess .googleAction button {
+    font-size: 1.04em;
+  }
+  .luxeAccess .luxeSubmit {
+    font-size: 1.2em;
+    height: 24%;
+  }
+  .luxeAccess[data-mode="register"] .luxeOptions {
+    margin: 0;
+  }
+  .luxeAccess[data-mode="register"] .luxeField,
+  .luxeAccess[data-mode="register"] .luxeSubmit {
+    height: 18.8%;
   }
 }
 @media (forced-colors: active) {
@@ -838,7 +927,7 @@
   }
 }
 
-@media (min-width: 961px) and (min-aspect-ratio: 11/10) and (max-width: 1280px) {
+@media (min-width: 961px) and (aspect-ratio > 11/10) and (max-width: 1280px) {
   .luxeScene {
     --panel-scale: 0.92;
   }
