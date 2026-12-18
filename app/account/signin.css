@@ -470,3 +470,199 @@
     display: none;
   }
 }
+
+/* Keep the artwork aligned with the frame. Only light and live controls move. */
+@keyframes luxeRise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes luxeDaylight {
+  0% {
+    opacity: 0;
+    transform: translateX(-85%);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(85%);
+  }
+}
+@keyframes luxeGlint {
+  from {
+    transform: translateX(-130%) skewX(-24deg);
+  }
+  to {
+    transform: translateX(560%) skewX(-24deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luxeScene {
+    --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+    animation: luxeFade 450ms ease-out;
+  }
+  .luxeArt {
+    overflow: hidden;
+  }
+  .luxeArt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      118deg,
+      transparent 28%,
+      #ffdf9e33 45%,
+      #fff7cf20 51%,
+      transparent 67%
+    );
+    animation: luxeDaylight 1.8s ease-out both;
+  }
+  .luxeTabs,
+  .luxeAccess .googleAction,
+  .luxeDivider,
+  .luxeNotice {
+    animation: luxeRise 0.45s var(--ease-luxe) backwards;
+  }
+  .luxeAccess .googleAction {
+    animation-delay: 70ms;
+    transition:
+      margin-top 0.28s ease,
+      height 0.28s ease;
+  }
+  .luxeDivider {
+    animation-delay: 105ms;
+    transition: margin 0.28s ease;
+  }
+  .luxeForm > * {
+    animation: luxeRise 0.36s var(--ease-luxe) 100ms backwards;
+  }
+  .luxeForm > :nth-child(2) {
+    animation-delay: 135ms;
+  }
+  .luxeForm > :nth-child(3) {
+    animation-delay: 170ms;
+  }
+  .luxeForm > :nth-child(4) {
+    animation-delay: 205ms;
+  }
+  .luxeForm > :nth-child(5) {
+    animation-delay: 240ms;
+  }
+  .luxeForm:focus-within > *,
+  .luxeTabs:focus-within,
+  .googleAction:focus-within {
+    animation: none;
+  }
+  .luxeTabs {
+    position: relative;
+    isolation: isolate;
+  }
+  .luxeTabs::before {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    z-index: -1;
+    border-radius: inherit;
+    outline: 1px solid var(--green);
+    background: linear-gradient(125deg, #003222, #002519);
+    box-shadow:
+      0 0.32em 0.65em #75451336,
+      inset 0 1px 5px #0006;
+    transition: transform 0.34s cubic-bezier(0.65, 0, 0.24, 1);
+  }
+  .luxeAccess[data-mode="register"] .luxeTabs::before {
+    transform: translateX(100%);
+  }
+  .luxeTabs button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+  .luxeTabs button {
+    transition: color 0.1s linear 0.11s;
+  }
+  .luxeField {
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .luxeField > svg {
+    transition:
+      color 0.2s,
+      transform 0.2s;
+  }
+  .luxeField:focus-within > svg {
+    color: #926119;
+    transform: translateY(-1px);
+  }
+  .luxeOptions span {
+    transition: background-color 0.18s;
+  }
+  .luxeOptions svg {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+    transition: stroke-dashoffset 0.25s ease-out;
+  }
+  .luxeOptions :checked + span svg {
+    stroke-dashoffset: 0;
+  }
+  .luxeSubmit svg {
+    transition: transform 0.26s var(--ease-luxe);
+  }
+  .luxeAccess .luxeSubmit {
+    position: relative;
+    overflow: hidden;
+  }
+  .luxeSubmit::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0 auto 0 0;
+    width: 23%;
+    background: linear-gradient(90deg, transparent, #ffecbb40, transparent);
+    animation: luxeGlint 0.9s ease-in-out 0.55s both;
+  }
+  .luxeAccess .luxeSubmit,
+  .luxeAccess .googleAction button {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s,
+      filter 0.2s;
+  }
+  .luxeAccess .luxeSubmit:active,
+  .luxeAccess .googleAction button:active {
+    transform: scale(0.98);
+  }
+}
+@keyframes luxeFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .luxeSubmit:is(:hover, :focus-visible) svg {
+    transform: translateX(5px);
+  }
+  .luxeAccess .googleAction button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.45em 0.8em #75451338;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luxeAccess button,
+  .luxeAccess a,
+  .luxeOptions label {
+    transition: none;
+  }
+}
