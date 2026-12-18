@@ -1,0 +1,33 @@
+run kiya next js
+product create kiya with get api
+
+next start connect db postgres with docker
+docker run --name ecommerce-db -e POSTGRES_USER=shop -e POSTGRES_PASSWORD=shop_local -e POSTGRES_DB=ecommerce -p 127.0.0.1:5434:5432 -v ecommerce-db-data:/var/lib/postgresql/data -d postgres:17-alpine
+
+check is db is created:
+docker exec ecommerce-db pg_isready -U shop -d ecommerce
+
+then create env file for database
+
+key: eef0c02d7f19afe90bd980055c2eedde36938f0659a77f053904067b6f0965ca
+
+
+next install prisma
+npm install -D prisma@7
+npm install @prisma/client@7 @prisma/adapter-pg@7 dotenv
+
+Run the migration to create the table, then generate the client your API will use:
+npx prisma migrate dev --name create_product
+npx prisma generate
+
+
+Create lib/prisma.js at the project root, next to package.json. This file connects Prisma to PostgreSQL and reuses the client during development reloads.
+
+Show products on a page
+
+
+
+next workin for cart items
+and add in prisma
+---- npx prisma migrate dev --name add_cart
+---- npx prisma generate
