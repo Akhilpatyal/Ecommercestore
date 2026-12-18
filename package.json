@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test lib/*.test.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "prebuild": "npm test"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
@@ -40,5 +43,10 @@
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    }
   }
 }

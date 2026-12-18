@@ -39,3 +39,11 @@ The scheduled GET requires the bearer token. Alternatively, use the existing aut
 - Test payment webhooks and shipping separately before enabling them. Confirm backups, access protection and retries. Rolling back an app deployment does not undo database migrations.
 
 See [Vercel environments](https://vercel.com/docs/deployments/environments) and [scheduled job authentication](https://vercel.com/docs/schedules/cron-jobs/manage-cron-jobs).
+
+## Repeatable release checks
+
+Run `npm run lint`, `npm audit --omit=dev` and `npm run build` on Node 24. The build runs the unit suite first. Use `npm test` to run it separately. Keep the scoped Effect override until the installed Prisma configuration package depends on a patched version on its own.
+
+With Chrome installed, run `npm run check:release` for the preview on port 3102, or `npm run check:release -- https://mora.theakhilpatyal.in` for production. This reads public pages and checks the catalog, sitemap, canonical link, mobile and desktop layouts, assets and Google sign-in control. It expects at least one published item and Google sign-in enabled. It never submits orders or signs in. Run the database-writing suites from COMMERCE.md only on an isolated local database.
+
+The scheduled worker returns `checked` and `failed` for reconciliation, plus `sent` and `mailFailed` for email attempts. Monitor both failure counts even on HTTP 200. The one-shot maintenance command exits nonzero if either count is positive. A zero count cannot confirm a scheduler is running or that mail is configured. Verify scheduler history, actual test inbox delivery and provider dashboards separately before accepting orders.

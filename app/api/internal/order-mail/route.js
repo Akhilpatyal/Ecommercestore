@@ -41,6 +41,6 @@ async function run(request, secret) {
   return Response.json({
     checked: pending.length,
     failed: checks.filter((c) => c.status === "rejected").length,
-    sent: await deliverDue(prisma, mailConfig(process.env)),
+    ...(await deliverDue(prisma, mailConfig(process.env))),
   });
 }
