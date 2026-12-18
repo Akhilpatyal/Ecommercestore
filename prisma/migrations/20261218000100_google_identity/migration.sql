@@ -1,0 +1,4 @@
+CREATE TABLE "GoogleIdentity" (
+    "subject" TEXT PRIMARY KEY,
+    "userId" TEXT NOT NULL UNIQUE REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);

@@ -1,3 +1,4 @@
+import { googleConfig } from "../../../lib/google.mjs";
 import { needsCode, proofKey, verifyStaff } from "../../../lib/staff.mjs";
 import { limited } from "../../../lib/limits";
 import { mergeGuest } from "../../../lib/bags";
@@ -34,6 +35,7 @@ export async function GET(req) {
   const user = await currentUser(req.cookies);
   if (!user || !req.nextUrl.searchParams.has("details"))
     return reply({
+      googleEnabled: Boolean(googleConfig()),
       user: user
         ? {
             verifiedEmail: Boolean(user.verifiedAt),
@@ -60,7 +62,16 @@ export async function GET(req) {
       select: { id: true, name: true },
     }),
   ]);
-  return reply({ user, orders, saved });
+  const googleEnabled = Boolean(googleConfig()) && user.role === "CUSTOMER";
+  const googleLinked =
+    googleEnabled &&
+    Boolean(
+      await prisma.googleIdentity.findUnique({
+        where: { userId: user.id },
+        select: { userId: true },
+      }),
+    );
+  return reply({ user, orders, saved, googleEnabled, googleLinked });
 }
 
 export async function POST(req) {

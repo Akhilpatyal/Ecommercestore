@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Google from "./Google";
 import { OrderTools } from "../Commerce";
 import { Preferences } from "../Discovery";
 import Link from "next/link";
@@ -16,7 +17,28 @@ export default function Account() {
     [message, setMessage] = useState("");
   useEffect(() => {
     load()
-      .then(setData)
+      .then((result) => {
+        setData(result);
+        const status = new URLSearchParams(location.search).get("google");
+        if (status) {
+          const messages = new Map([
+            ["failed", "Google sign-in expired or failed. Try again."],
+            ["cancelled", "Google sign-in cancelled."],
+            [
+              "conflict",
+              "Use your verified Mora account and connect Google with the same email. Staff must use staff sign-in.",
+            ],
+            ["linked", "Google connected."],
+            ["success", "Welcome to Mora"],
+          ]);
+          setMessage(messages.get(status) || "");
+          window.history.replaceState(
+            window.history.state,
+            "",
+            "/account" + location.hash,
+          );
+        }
+      })
       .catch(() => setMessage("Could not load account. Reload to retry."));
   }, []);
   async function submit(action, fields = {}) {
@@ -73,6 +95,7 @@ export default function Account() {
         <main className="signin">
           <h1>{register ? "Create an account" : "Welcome back"}</h1>
           <p>Keep your orders, addresses and wishlist together.</p>
+          {data.googleEnabled && <Google />}
           <form onSubmit={form(register ? "register" : "login")}>
             {register && (
               <label>
@@ -149,6 +172,13 @@ export default function Account() {
                 Send verification link
               </button>
             )}
+            {data.googleEnabled &&
+              user.verifiedAt &&
+              (data.googleLinked ? (
+                <span>Google connected</span>
+              ) : (
+                <Google link />
+              ))}
             <a href="#orders">Orders</a>
             <a href="#saved">Wishlist</a>
             <a href="#alerts">Product alerts</a>

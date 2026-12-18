@@ -91,7 +91,14 @@ model Purchase {
   @@index([userId, createdAt])
 }
 
+model GoogleIdentity {
+  subject String @id
+  userId  String @unique
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 model User {
+  googleIdentity GoogleIdentity?
   syncHistory  Boolean      @default(false)
   interests    Interest[]
   cart         Cart?

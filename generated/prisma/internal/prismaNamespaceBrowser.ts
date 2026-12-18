@@ -55,6 +55,7 @@ export const ModelName = {
   Cart: 'Cart',
   CartItem: 'CartItem',
   Purchase: 'Purchase',
+  GoogleIdentity: 'GoogleIdentity',
   User: 'User',
   Session: 'Session',
   LoginWindow: 'LoginWindow',
@@ -158,6 +159,14 @@ export const PurchaseScalarFieldEnum = {
 } as const
 
 export type PurchaseScalarFieldEnum = (typeof PurchaseScalarFieldEnum)[keyof typeof PurchaseScalarFieldEnum]
+
+
+export const GoogleIdentityScalarFieldEnum = {
+  subject: 'subject',
+  userId: 'userId'
+} as const
+
+export type GoogleIdentityScalarFieldEnum = (typeof GoogleIdentityScalarFieldEnum)[keyof typeof GoogleIdentityScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

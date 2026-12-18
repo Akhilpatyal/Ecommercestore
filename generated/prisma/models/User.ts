@@ -240,6 +240,7 @@ export type UserWhereInput = {
   role?: Prisma.StringFilter<"User"> | string
   saved?: Prisma.IntNullableListFilter<"User">
   addresses?: Prisma.StringNullableListFilter<"User">
+  googleIdentity?: Prisma.XOR<Prisma.GoogleIdentityNullableScalarRelationFilter, Prisma.GoogleIdentityWhereInput> | null
   interests?: Prisma.InterestListRelationFilter
   cart?: Prisma.XOR<Prisma.CartNullableScalarRelationFilter, Prisma.CartWhereInput> | null
   links?: Prisma.AccessLinkListRelationFilter
@@ -257,6 +258,7 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   saved?: Prisma.SortOrder
   addresses?: Prisma.SortOrder
+  googleIdentity?: Prisma.GoogleIdentityOrderByWithRelationInput
   interests?: Prisma.InterestOrderByRelationAggregateInput
   cart?: Prisma.CartOrderByWithRelationInput
   links?: Prisma.AccessLinkOrderByRelationAggregateInput
@@ -277,6 +279,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.StringFilter<"User"> | string
   saved?: Prisma.IntNullableListFilter<"User">
   addresses?: Prisma.StringNullableListFilter<"User">
+  googleIdentity?: Prisma.XOR<Prisma.GoogleIdentityNullableScalarRelationFilter, Prisma.GoogleIdentityWhereInput> | null
   interests?: Prisma.InterestListRelationFilter
   cart?: Prisma.XOR<Prisma.CartNullableScalarRelationFilter, Prisma.CartWhereInput> | null
   links?: Prisma.AccessLinkListRelationFilter
@@ -326,6 +329,7 @@ export type UserCreateInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
   cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
   links?: Prisma.AccessLinkCreateNestedManyWithoutUserInput
@@ -343,6 +347,7 @@ export type UserUncheckedCreateInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
   links?: Prisma.AccessLinkUncheckedCreateNestedManyWithoutUserInput
@@ -360,6 +365,7 @@ export type UserUpdateInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
   links?: Prisma.AccessLinkUpdateManyWithoutUserNestedInput
@@ -377,6 +383,7 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
   links?: Prisma.AccessLinkUncheckedUpdateManyWithoutUserNestedInput
@@ -423,6 +430,11 @@ export type UserUncheckedUpdateManyInput = {
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type IntNullableListFilter<$PrismaModel = never> = {
@@ -473,11 +485,6 @@ export type UserSumOrderByAggregateInput = {
   saved?: Prisma.SortOrder
 }
 
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
-}
-
 export type UserCreateNestedOneWithoutCartInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCartInput, Prisma.UserUncheckedCreateWithoutCartInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCartInput
@@ -508,6 +515,20 @@ export type UserUpdateOneWithoutOrdersNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOrdersInput, Prisma.UserUpdateWithoutOrdersInput>, Prisma.UserUncheckedUpdateWithoutOrdersInput>
+}
+
+export type UserCreateNestedOneWithoutGoogleIdentityInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGoogleIdentityInput, Prisma.UserUncheckedCreateWithoutGoogleIdentityInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGoogleIdentityInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutGoogleIdentityNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGoogleIdentityInput, Prisma.UserUncheckedCreateWithoutGoogleIdentityInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGoogleIdentityInput
+  upsert?: Prisma.UserUpsertWithoutGoogleIdentityInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGoogleIdentityInput, Prisma.UserUpdateWithoutGoogleIdentityInput>, Prisma.UserUncheckedUpdateWithoutGoogleIdentityInput>
 }
 
 export type UserCreatesavedInput = {
@@ -580,6 +601,7 @@ export type UserCreateWithoutCartInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
   links?: Prisma.AccessLinkCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -596,6 +618,7 @@ export type UserUncheckedCreateWithoutCartInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
   links?: Prisma.AccessLinkUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -628,6 +651,7 @@ export type UserUpdateWithoutCartInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
   links?: Prisma.AccessLinkUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -644,6 +668,7 @@ export type UserUncheckedUpdateWithoutCartInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
   links?: Prisma.AccessLinkUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -660,6 +685,7 @@ export type UserCreateWithoutOrdersInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
   cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
   links?: Prisma.AccessLinkCreateNestedManyWithoutUserInput
@@ -676,6 +702,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
   links?: Prisma.AccessLinkUncheckedCreateNestedManyWithoutUserInput
@@ -708,6 +735,7 @@ export type UserUpdateWithoutOrdersInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
   links?: Prisma.AccessLinkUpdateManyWithoutUserNestedInput
@@ -724,10 +752,95 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
   links?: Prisma.AccessLinkUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutGoogleIdentityInput = {
+  syncHistory?: boolean
+  verifiedAt?: Date | string | null
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  role?: string
+  saved?: Prisma.UserCreatesavedInput | number[]
+  addresses?: Prisma.UserCreateaddressesInput | string[]
+  interests?: Prisma.InterestCreateNestedManyWithoutUserInput
+  cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
+  links?: Prisma.AccessLinkCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  orders?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutGoogleIdentityInput = {
+  syncHistory?: boolean
+  verifiedAt?: Date | string | null
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  role?: string
+  saved?: Prisma.UserCreatesavedInput | number[]
+  addresses?: Prisma.UserCreateaddressesInput | string[]
+  interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
+  links?: Prisma.AccessLinkUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutGoogleIdentityInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGoogleIdentityInput, Prisma.UserUncheckedCreateWithoutGoogleIdentityInput>
+}
+
+export type UserUpsertWithoutGoogleIdentityInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGoogleIdentityInput, Prisma.UserUncheckedUpdateWithoutGoogleIdentityInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGoogleIdentityInput, Prisma.UserUncheckedCreateWithoutGoogleIdentityInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGoogleIdentityInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGoogleIdentityInput, Prisma.UserUncheckedUpdateWithoutGoogleIdentityInput>
+}
+
+export type UserUpdateWithoutGoogleIdentityInput = {
+  syncHistory?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  saved?: Prisma.UserUpdatesavedInput | number[]
+  addresses?: Prisma.UserUpdateaddressesInput | string[]
+  interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
+  cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
+  links?: Prisma.AccessLinkUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  orders?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGoogleIdentityInput = {
+  syncHistory?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  saved?: Prisma.UserUpdatesavedInput | number[]
+  addresses?: Prisma.UserUpdateaddressesInput | string[]
+  interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
+  links?: Prisma.AccessLinkUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -740,6 +853,7 @@ export type UserCreateWithoutSessionsInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
   cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
   links?: Prisma.AccessLinkCreateNestedManyWithoutUserInput
@@ -756,6 +870,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
   links?: Prisma.AccessLinkUncheckedCreateNestedManyWithoutUserInput
@@ -788,6 +903,7 @@ export type UserUpdateWithoutSessionsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
   links?: Prisma.AccessLinkUpdateManyWithoutUserNestedInput
@@ -804,6 +920,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
   links?: Prisma.AccessLinkUncheckedUpdateManyWithoutUserNestedInput
@@ -820,6 +937,7 @@ export type UserCreateWithoutLinksInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
   cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -836,6 +954,7 @@ export type UserUncheckedCreateWithoutLinksInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -868,6 +987,7 @@ export type UserUpdateWithoutLinksInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -884,6 +1004,7 @@ export type UserUncheckedUpdateWithoutLinksInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -900,6 +1021,7 @@ export type UserCreateWithoutInterestsInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
   links?: Prisma.AccessLinkCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -916,6 +1038,7 @@ export type UserUncheckedCreateWithoutInterestsInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
   links?: Prisma.AccessLinkUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -948,6 +1071,7 @@ export type UserUpdateWithoutInterestsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
   links?: Prisma.AccessLinkUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -964,6 +1088,7 @@ export type UserUncheckedUpdateWithoutInterestsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
   links?: Prisma.AccessLinkUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1038,6 +1163,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   saved?: boolean
   addresses?: boolean
+  googleIdentity?: boolean | Prisma.User$googleIdentityArgs<ExtArgs>
   interests?: boolean | Prisma.User$interestsArgs<ExtArgs>
   cart?: boolean | Prisma.User$cartArgs<ExtArgs>
   links?: boolean | Prisma.User$linksArgs<ExtArgs>
@@ -1084,6 +1210,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"syncHistory" | "verifiedAt" | "id" | "email" | "name" | "passwordHash" | "role" | "saved" | "addresses", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  googleIdentity?: boolean | Prisma.User$googleIdentityArgs<ExtArgs>
   interests?: boolean | Prisma.User$interestsArgs<ExtArgs>
   cart?: boolean | Prisma.User$cartArgs<ExtArgs>
   links?: boolean | Prisma.User$linksArgs<ExtArgs>
@@ -1097,6 +1224,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    googleIdentity: Prisma.$GoogleIdentityPayload<ExtArgs> | null
     interests: Prisma.$InterestPayload<ExtArgs>[]
     cart: Prisma.$CartPayload<ExtArgs> | null
     links: Prisma.$AccessLinkPayload<ExtArgs>[]
@@ -1507,6 +1635,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  googleIdentity<T extends Prisma.User$googleIdentityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$googleIdentityArgs<ExtArgs>>): Prisma.Prisma__GoogleIdentityClient<runtime.Types.Result.GetResult<Prisma.$GoogleIdentityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   interests<T extends Prisma.User$interestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$interestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cart<T extends Prisma.User$cartArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cartArgs<ExtArgs>>): Prisma.Prisma__CartClient<runtime.Types.Result.GetResult<Prisma.$CartPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   links<T extends Prisma.User$linksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$linksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccessLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1940,6 +2069,25 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.googleIdentity
+ */
+export type User$googleIdentityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoogleIdentity
+   */
+  select?: Prisma.GoogleIdentitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoogleIdentity
+   */
+  omit?: Prisma.GoogleIdentityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoogleIdentityInclude<ExtArgs> | null
+  where?: Prisma.GoogleIdentityWhereInput
 }
 
 /**

@@ -38,6 +38,11 @@ export type CartItem = Prisma.CartItemModel
  */
 export type Purchase = Prisma.PurchaseModel
 /**
+ * Model GoogleIdentity
+ *
+ */
+export type GoogleIdentity = Prisma.GoogleIdentityModel
+/**
  * Model User
  * 
  */
