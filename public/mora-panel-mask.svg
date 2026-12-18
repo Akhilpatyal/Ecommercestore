@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" preserveAspectRatio="none">
+<defs><filter id="soft"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<path filter="url(#soft)" fill="white" stroke="white" stroke-width="29" stroke-linejoin="round" d="M796 214 Q796 195 814 185 Q825 179 831 166 Q841 147 866 147 H905 Q922 147 936 134 C1031 41 1178 41 1273 134 Q1287 147 1303 147 H1344 Q1369 147 1379 167 Q1385 180 1396 185 Q1413 195 1413 214 V839 Q1413 858 1395 867 Q1384 873 1377 886 Q1366 906 1343 906 H866 Q843 906 832 886 Q826 873 814 867 Q796 858 796 839Z"/>
+</svg>

@@ -396,7 +396,35 @@
   }
 }
 @media (min-width: 961px) and (min-aspect-ratio: 11/10) {
+  /* The frame and the controls share a center in the 1536 x 1024 illustration. */
+  .luxeScene {
+    --panel-scale: 0.85;
+  }
+  .luxeArt::before,
+  .luxeFrame {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask: url("/mora-panel-mask.svg") center/100% 100% no-repeat;
+  }
+  .luxeArt::before {
+    background:
+      radial-gradient(ellipse at 63% 29%, #274731, transparent 38%),
+      linear-gradient(133deg, #203623 49%, #102a1a 69%, #071e13 85%);
+  }
+  .luxeFrame {
+    background: url("/mora-luxe.png") center/100% 100% no-repeat;
+    scale: var(--panel-scale);
+    transform-origin: 71.9% 47.3%;
+  }
+  .luxeScene:before {
+    scale: var(--panel-scale);
+    transform-origin: 49.6% 46.34%;
+  }
   .luxeAccess {
+    scale: var(--panel-scale);
+    transform-origin: 50% 45.26%;
     left: 57%;
     width: 29.81%;
     top: 23%;
@@ -668,5 +696,14 @@
   .luxeAccess a,
   .luxeOptions label {
     transition: none;
+  }
+}
+
+@media (min-width: 961px) and (min-aspect-ratio: 11/10) and (max-width: 1280px) {
+  .luxeScene {
+    --panel-scale: 0.92;
+  }
+  .luxeAccess {
+    font-size: max(15px, min(1.3cqw, 2.25cqh));
   }
 }

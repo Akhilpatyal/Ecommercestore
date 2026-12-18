@@ -85,7 +85,9 @@ export default function SignIn({
   return (
     <main className="luxe">
       <div className="luxeScene">
-        <div className="luxeArt" aria-hidden="true" />
+        <div className="luxeArt" aria-hidden="true">
+          <span className="luxeFrame" />
+        </div>
         <Link className="luxeHome" aria-label="Mora home" href="/">
           mora<sup>✳</sup>
         </Link>
