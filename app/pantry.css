@@ -1,0 +1,540 @@
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-600-italic.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
+@import "@fontsource/lato/latin-400.css";
+@import "@fontsource/lato/latin-700.css";
+
+.pantry {
+  --ink: #07382c;
+  --paper: #fffaf1;
+  --tone: #f5ede0;
+  --border: #e1d6c4;
+  --accent: #8f5719;
+  --display: "Cormorant Garamond", Georgia, serif;
+  background: #fffcf6;
+  color: var(--ink);
+  font:
+    16px "Lato",
+    sans-serif;
+  min-height: 100svh;
+}
+.pantry .announcement {
+  background: #052e23;
+  color: #fff3dd;
+  letter-spacing: 0.04em;
+}
+.pantry .logo {
+  font: 700 56px/0.85 var(--display);
+  letter-spacing: -0.065em;
+}
+.pantry .logo span {
+  color: #bc802f;
+  font-size: 0.4em;
+}
+.pantry .shopbar form {
+  background: white;
+  border-radius: 40px;
+  padding-left: 6px;
+}
+.pantry .shopbar form:focus-within {
+  outline: 2px solid #b08340;
+}
+.pantry .basket,
+.pantry .pill {
+  border-radius: 40px;
+  box-shadow: 0 4px 10px #46240314;
+}
+.pantry .pill {
+  border: 1px solid #af772a;
+}
+.pantry :is(.pill, .add, .basket):enabled:hover,
+.pantry a.pill:hover {
+  background: #155641;
+  color: white;
+}
+.pantry :focus-visible {
+  outline: 3px solid #ae6918;
+  outline-offset: 3px;
+}
+.pantry .aisles {
+  font-weight: 700;
+}
+.pantry .hero {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3;
+  min-height: 278px;
+  background: linear-gradient(120deg, #fff4df, #f0cf9c);
+  border-radius: 20px;
+}
+.pantry .hero picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pantry .copy {
+  position: absolute;
+  inset: 0 auto 0 6%;
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+.pantry .copy b {
+  font:
+    700 clamp(10px, 0.88vw, 14px) Lato,
+    sans-serif;
+  color: #754509;
+  letter-spacing: 0.23em;
+}
+.pantry .hero h1 {
+  font: 600 clamp(42px, 5.65vw, 86px)/0.95 var(--display);
+  margin: 0.22em 0 0.36em;
+  letter-spacing: -0.05em;
+  color: #06291f;
+}
+.pantry .hero i {
+  color: #744315;
+}
+.pantry .hero .featured {
+  font-size: clamp(34px, 4.4vw, 66px);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.07;
+}
+.pantry .spotlight {
+  position: absolute;
+  right: 5%;
+  width: 40%;
+  height: 76%;
+  top: 9%;
+  display: flex;
+  justify-content: center;
+}
+.pantry .spotlight img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.pantry .dots {
+  background: #fffaf1e8;
+  bottom: 10px;
+}
+.pantry .dots button:before {
+  background: #b3a690;
+}
+.pantry .dots button[aria-pressed="true"]:before {
+  background: var(--ink);
+}
+.pantry :is(h2, .resulthead h1, .detail h1, .grid h3, .orderPanel h3) {
+  font: 600 clamp(32px, 3.25vw, 50px)/1.06 var(--display);
+  letter-spacing: -0.035em;
+}
+.pantry .shelf h2,
+.pantry .latest h2 {
+  margin: 0;
+}
+.pantry #shop {
+  margin: clamp(26px, 3vw, 48px) 0 22px;
+}
+.pantry #shop a {
+  border-bottom: 1px solid #b67a29;
+  padding: 6px 0;
+}
+.pantry .grid article {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fffefa;
+  overflow: hidden;
+}
+.pantry .grid .art {
+  border-radius: 0;
+  background-image: linear-gradient(140deg, #fff8, transparent 75%);
+  aspect-ratio: 1.2;
+}
+.pantry .grid .productInfo {
+  padding: 0 clamp(12px, 1.2vw, 20px) 12px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.pantry .meta {
+  color: #785022;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pantry .meta span {
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.pantry .grid h3 {
+  font-size: clamp(25px, 2.25vw, 36px);
+  margin: 6px 0 16px;
+  text-transform: capitalize;
+}
+.pantry .grid .purchase {
+  margin-top: auto;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+.pantry .purchase .add {
+  background: var(--ink);
+  color: white;
+  border: 1px solid var(--ink);
+  min-height: 42px;
+}
+.pantry .compareChoice {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 14px;
+}
+.pantry input[type="checkbox"] {
+  accent-color: var(--ink);
+}
+.pantry .detail article {
+  max-width: 1160px;
+  align-items: start;
+  margin: 38px auto 54px;
+  gap: 5%;
+}
+.pantry .detail h1 {
+  font-size: clamp(38px, 4.4vw, 68px);
+  margin: 12px 0;
+}
+.pantry .detail .productPrice {
+  font:
+    700 25px Lato,
+    sans-serif;
+}
+.pantry .detail .purchase .add {
+  background: #fffaf1;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+.pantry .detail .purchase > * {
+  flex: 1;
+  min-height: 48px;
+}
+.pantry .sidebar,
+.pantry .reviews {
+  background: var(--paper);
+}
+.pantry .categories {
+  justify-content: flex-start;
+  gap: 20px;
+}
+.pantry .categories h2 {
+  margin-right: auto;
+}
+.pantry .latest h2 {
+  flex-basis: 100%;
+}
+.pantry footer {
+  background: #052e23;
+  color: #ffefd9;
+  padding-block: 54px;
+}
+.pantry footer :is(small, button, a) {
+  color: inherit;
+}
+.pantry footer a:hover {
+  text-decoration: underline;
+}
+.pantry .orderPanel {
+  width: min(96vw, 510px);
+  background: #fffcf6;
+  border: 1px solid #bd955e;
+  max-height: 94svh;
+  padding: clamp(20px, 4vw, 34px);
+}
+.orderPanel h2 {
+  margin: 0 0 18px;
+}
+.orderPanel .close {
+  width: 36px;
+  height: 36px;
+  border-radius: 100%;
+  background: var(--tone);
+  line-height: 1;
+}
+.orderPanel .emptyBag {
+  text-align: center;
+  padding: 26px 0;
+}
+.emptyBag svg {
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+}
+.orderSteps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  color: #73644e;
+  font-size: 14px;
+}
+.orderSteps li {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.orderSteps [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+  border-color: #ae7224;
+}
+.orderPanel .row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  font-size: 16px;
+}
+.orderPanel .row small {
+  display: block;
+  color: #655e50;
+  font-size: 13px;
+  margin-top: 4px;
+  text-transform: none;
+}
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.quantity button {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border-color: var(--border);
+  background: var(--paper);
+}
+.orderPanel .bagTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+.bagTotal span {
+  font:
+    700 22px Lato,
+    sans-serif;
+}
+.orderPanel .pill {
+  width: 100%;
+  min-height: 48px;
+}
+.orderPanel form h3 {
+  margin: 6px 0;
+  font-size: 28px;
+}
+.orderPanel form :is(input, select, textarea) {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  background: white;
+}
+.orderPanel textarea {
+  min-height: 80px;
+}
+.phoneNav {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .pantry .grid .purchase {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pantry .grid .meta {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+@media (max-width: 760px) {
+  .pantry .shopbar .logo {
+    font-size: 39px;
+  }
+  .pantry .shopbar {
+    gap: 10px;
+  }
+  .pantry .grid .productInfo {
+    padding: 0 9px 10px;
+  }
+  .pantry .grid .add {
+    padding: 8px 4px;
+    width: 100%;
+  }
+  .pantry .grid .compareChoice {
+    font-size: 13px;
+  }
+  .pantry .grid .art {
+    aspect-ratio: 0.9;
+  }
+  .pantry .meta {
+    font-size: 10px;
+  }
+  .pantry .grid h3 {
+    font-size: 24px;
+  }
+  .pantry .phoneNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    gap: 0;
+    z-index: 12;
+    background: #fffcf6;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -5px 18px #3e200510;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .phoneNav > * {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 10px 2px;
+    font-size: 12px;
+    flex: 1;
+  }
+  .phoneNav [aria-current] {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pantry:has(.phoneNav) {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+  .pantry:has(.phoneNav) .comparebar {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  .pantry footer {
+    padding-block: 32px;
+  }
+}
+@media (max-width: 640px) {
+  .pantry .hero {
+    aspect-ratio: 4/5;
+    min-height: 400px;
+  }
+  .pantry .copy {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 46%;
+    text-align: center;
+    align-items: center;
+  }
+  .pantry .hero h1 {
+    font-size: clamp(35px, 10.6vw, 60px);
+    margin: 0.24em 0 0.3em;
+  }
+  .pantry .hero .featured {
+    font-size: clamp(27px, 7.4vw, 44px);
+    padding-inline: 12px;
+  }
+  .pantry .spotlight {
+    top: 47%;
+    width: 80%;
+    height: 41%;
+    right: 10%;
+  }
+  .pantry .dots {
+    bottom: 5px;
+  }
+  .pantry .hero .pill {
+    padding: 10px 18px;
+  }
+  .pantry .categories {
+    padding: 16px;
+    gap: 12px;
+  }
+  .pantry .categories h2 {
+    width: 100%;
+  }
+  .orderPanel .row {
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pantry .copy,
+  .pantry .spotlight {
+    animation: pantryEnter 0.55s ease-out both;
+  }
+  .pantry .grid article {
+    transition: box-shadow 0.25s;
+  }
+  .pantry .grid article:hover {
+    box-shadow: 0 8px 25px #49290512;
+  }
+  .pantry .pill,
+  .pantry .add {
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .pantry .pill:active,
+  .pantry .add:active {
+    transform: scale(0.97);
+  }
+}
+@keyframes pantryEnter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.orderPanel[data-step="checkout"] .quantity {
+  color: #625747;
+  margin-right: 10px;
+  font-size: 14px;
+}
+.orderPanel[data-step="done"] {
+  text-align: center;
+}
+.orderMark {
+  display: grid;
+  place-items: center;
+  margin: 18px auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #f9d699;
+  border: 2px solid #b78337;
+}
+.orderMark svg {
+  width: 28px;
+  height: 28px;
+}
+.pantry .detail .purchase button:hover:enabled {
+  background: #155641;
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orderMark {
+    animation: pantryEnter 0.4s ease-out both;
+  }
+}

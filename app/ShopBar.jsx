@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 const icons = {
+  home: "M3 10 12 2l9 8v11h-6v-7H9v7H3Z",
+  orders: "m3 7 9-5 9 5v11l-9 4-9-4ZM3 7l9 5 9-5m-9 5v10M7 5l9 5",
   user: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
   heart: "M12 21 3 12C-2 4 8 0 12 7 16 0 26 4 21 12Z",
   bag: "M4 7h16l1 14H3ZM8 10V6a4 4 0 0 1 8 0v4",

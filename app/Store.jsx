@@ -2,7 +2,8 @@
 import { photoUrl } from "../lib/photo-url.mjs";
 import { useCompare, CompareBar, Watch, History } from "./Discovery";
 import { Estimate, Action } from "./Commerce";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import "./pantry.css";
 import dynamic from "next/dynamic";
 import "./model.css";
 import { useEffect, useRef, useState } from "react";
@@ -148,74 +149,62 @@ function Gallery({ product }) {
 function Hero({ products }) {
   const [slide, setSlide] = useState(0);
   if (!products.length) return null;
-  const first = products[slide % products.length],
-    second = products[(slide + 1) % products.length];
-
+  const featured = products.slice(0, 3);
+  const product = featured[slide - 1];
+  const mobile = getImageProps({
+    src: "/pantry-phone.png",
+    alt: "",
+    width: 1122,
+    height: 1402,
+    sizes: "92vw",
+  }).props;
   return (
-    <section className="hero">
-      <svg
-        className="land"
-        viewBox="0 0 1400 500"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <circle cx="1050" cy="184" r="136" fill="#ffbd65" />
-        <path
-          fill="#c1c999"
-          d="M0 410Q300 450 600 318T980 260Q1200 240 1400 90V500H0"
-        />
-        <path fill="#859e70" d="M0 375Q370 530 750 325T1400 285V500H0" />
-        <path
-          fill="#48745b"
-          d="M0 487Q400 475 675 370T1010 350Q1250 200 1400 218V500H0"
-        />
-        <path fill="#204b3c" d="M0 500Q390 490 790 410Q1100 370 1400 274V500" />
-        <g stroke="#afbc82" opacity=".55" fill="none">
-          {Array.from({ length: 19 }, (_, i) => (
-            <path
-              key={i}
-              d={`M${260 + i * 65} 505Q${570 + i * 47} 390 1440 ${272 + i * 7}`}
-            />
-          ))}
-        </g>
-        <path
-          fill="none"
-          stroke="#294b39"
-          strokeWidth="3"
-          d="M703 113q13 -5 22 6q3 -12 17 -14m-84 46q10 -3 16 4q4 -9 13 -10m571 -59q12 -6 21 5q3 -12 16 -15"
-        />
-      </svg>
-      <div className="copy">
+    <section className="hero" aria-label="Pantry highlights">
+      {product ? (
+        <div className="spotlight" key={product.id}>
+          <ProductPhoto product={product} />
+        </div>
+      ) : (
+        <picture>
+          <source
+            media="(max-width: 640px)"
+            srcSet={mobile.srcSet}
+            sizes={mobile.sizes}
+          />
+          <Image
+            alt=""
+            src="/pantry-morning.png"
+            width={2172}
+            height={724}
+            sizes="(max-width:1520px) 92vw, 1400px"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </picture>
+      )}
+      <div className="copy" key={slide} aria-live="polite">
         <b>✳　 THE MORA PANTRY</b>
-        {slide === 0 ? (
+        {product ? (
+          <h1 className="featured">{product.name}</h1>
+        ) : (
           <h1>
             Slow mornings,
             <br />
             <i>better brews.</i>
           </h1>
-        ) : (
-          <h1 className="featured">
-            Discover
-            <br />
-            <i>{first.name.toLowerCase()}</i>
-          </h1>
         )}
         <Link
           className="pill"
-          href={slide ? "/products/" + first.id : "/products"}
+          href={product ? "/products/" + product.id : "/products"}
         >
-          {slide ? "View product" : "Shop collection"}　→
+          {product ? "View product" : "Shop collection"}　→
         </Link>
       </div>
-      <div className="duo" key={first.id}>
-        <Pack name={first.name} />
-        {first.id !== second.id && <Pack name={second.name} />}
-      </div>
-      {products.length > 1 && (
+      {featured.length > 0 && (
         <div className="dots">
-          {products.slice(0, 4).map((p, i) => (
+          {[null, ...featured].map((p, i) => (
             <button
-              key={p.id}
+              key={p?.id ?? "intro"}
               aria-label={"Slide " + (i + 1)}
               aria-pressed={slide === i}
               onClick={() => setSlide(i)}
@@ -338,12 +327,13 @@ export default function Store({ selected, catalog }) {
       setBusy(false);
     }
   }
+  const count = items.reduce((n, i) => n + i.quantity, 0);
   const total = items.reduce((n, i) => n + i.pricePaise * i.quantity, 0);
   return (
-    <>
+    <div className="pantry">
       <ShopBar
         account={account}
-        count={items.reduce((n, i) => n + i.quantity, 0)}
+        count={count}
         openBag={() => open("bag")}
         categories={catalog.categories}
         query={catalog.filters?.q}
@@ -583,7 +573,34 @@ export default function Store({ selected, catalog }) {
       </main>
       <CompareBar compare={compare} />
       <Footer />
+      {!selected && (
+        <nav className="phoneNav" aria-label="Quick links">
+          <Link href="/" aria-current={home ? "page" : undefined}>
+            <Icon name="home" />
+            Home
+          </Link>
+          <Link href="/products" aria-current={!home ? "page" : undefined}>
+            <Icon name="grid" />
+            Shop
+          </Link>
+          <Link href="/account#saved">
+            <Icon name="heart" />
+            Saved
+          </Link>
+          <Link href="/account#orders">
+            <Icon name="orders" />
+            Orders
+          </Link>
+          <button onClick={() => open("bag")}>
+            <Icon name="bag" />
+            Bag ({count})
+          </button>
+        </nav>
+      )}
       <dialog
+        className="orderPanel"
+        data-step={step}
+        aria-labelledby="order-title"
         ref={dialog}
         onClose={() => {
           if (!busy) setError("");
@@ -598,7 +615,7 @@ export default function Store({ selected, catalog }) {
         </button>
         {step === "story" ? (
           <>
-            <h2>Our story</h2>
+            <h2 id="order-title">Our story</h2>
             <p>
               Mora is a small collection built around a quiet part of the day.
               The kettle clicks off, the cup warms your hands, and for a few
@@ -607,7 +624,10 @@ export default function Store({ selected, catalog }) {
           </>
         ) : step === "done" ? (
           <>
-            <h2>Order placed</h2>
+            <div className="orderMark" aria-hidden="true">
+              <Icon name="bag" />
+            </div>
+            <h2 id="order-title">Order placed</h2>
             {method === "ONLINE" && (
               <>
                 <Action action="pay" id={order} label="Pay with Razorpay" />
@@ -618,39 +638,69 @@ export default function Store({ selected, catalog }) {
               {method === "ONLINE" ? "Payment pending." : "Pay on delivery."}{" "}
               Your reference is {order}.
             </p>
+            <button
+              type="button"
+              className="pill"
+              onClick={() => dialog.current.close()}
+            >
+              Continue shopping
+            </button>
           </>
         ) : (
           <>
-            <h2>{step === "bag" ? "Your bag" : "Checkout"}</h2>
+            <h2 id="order-title">{step === "bag" ? "Your bag" : "Checkout"}</h2>
             {!items.length ? (
-              <p>Your bag is empty.</p>
+              <div className="emptyBag">
+                <Icon name="bag" />
+                <p>Your bag is empty.</p>
+                <Link
+                  className="pill"
+                  href="/products"
+                  onClick={() => dialog.current.close()}
+                >
+                  Explore the pantry →
+                </Link>
+              </div>
             ) : (
               <>
+                <ol className="orderSteps">
+                  <li aria-current={step === "bag" ? "step" : undefined}>
+                    1　Bag
+                  </li>
+                  <li aria-current={step === "checkout" ? "step" : undefined}>
+                    2　Checkout
+                  </li>
+                </ol>
                 {items.map((i) => (
                   <div className="row" key={i.productId}>
-                    <span>{i.name.toLowerCase()}</span>
-                    {step === "bag" && (
-                      <button
-                        disabled={busy}
-                        aria-label={"Decrease " + i.name}
-                        onClick={() =>
-                          change({ productId: i.productId, delta: -1 })
-                        }
-                      >
-                        −
-                      </button>
-                    )}
-                    {i.quantity}
-                    {step === "bag" && (
-                      <button
-                        disabled={busy}
-                        aria-label={"Increase " + i.name}
-                        onClick={() => change({ productId: i.productId })}
-                      >
-                        +
-                      </button>
-                    )}
-                    {money(i.pricePaise * i.quantity)}
+                    <span>
+                      {i.name}
+                      <small>{money(i.pricePaise)} each</small>
+                    </span>
+                    <div className="quantity">
+                      {step === "bag" && (
+                        <button
+                          disabled={busy}
+                          aria-label={"Decrease " + i.name}
+                          onClick={() =>
+                            change({ productId: i.productId, delta: -1 })
+                          }
+                        >
+                          −
+                        </button>
+                      )}
+                      {step === "checkout" ? "Qty " + i.quantity : i.quantity}
+                      {step === "bag" && (
+                        <button
+                          disabled={busy}
+                          aria-label={"Increase " + i.name}
+                          onClick={() => change({ productId: i.productId })}
+                        >
+                          +
+                        </button>
+                      )}
+                    </div>
+                    <strong>{money(i.pricePaise * i.quantity)}</strong>
                   </div>
                 ))}
                 {step === "checkout" && (
@@ -681,7 +731,9 @@ export default function Store({ selected, catalog }) {
                   </form>
                 )}
                 {quote?.saving > 0 && <p>Discount −{money(quote.saving)}</p>}
-                <h3>Total　{money(quote?.totalPaise ?? total)}</h3>
+                <h3 className="bagTotal">
+                  Total <span>{money(quote?.totalPaise ?? total)}</span>
+                </h3>
                 {step === "bag" ? (
                   <button
                     className="pill"
@@ -704,7 +756,9 @@ export default function Store({ selected, catalog }) {
                       });
                     }}
                   >
+                    <h3>Delivery details</h3>
                     <input
+                      autoComplete="name"
                       aria-label="Full name"
                       defaultValue={account?.name}
                       name="customer"
@@ -713,6 +767,7 @@ export default function Store({ selected, catalog }) {
                       maxLength={100}
                     />
                     <input
+                      autoComplete="tel-national"
                       aria-label="Phone"
                       name="phone"
                       type="tel"
@@ -748,6 +803,7 @@ export default function Store({ selected, catalog }) {
                       </select>
                     )}
                     <textarea
+                      autoComplete="street-address"
                       aria-label="Delivery address"
                       placeholder={
                         pin
@@ -792,6 +848,6 @@ export default function Store({ selected, catalog }) {
         )}
         {error && <p role="alert">{error}</p>}
       </dialog>
-    </>
+    </div>
   );
 }

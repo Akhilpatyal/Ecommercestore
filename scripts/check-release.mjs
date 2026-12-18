@@ -69,6 +69,26 @@ try {
           "Missing shop styles",
         );
       }
+      if (route === "/") {
+        const hero = page.locator(".hero picture img");
+        await hero.waitFor();
+        const src = await hero.evaluate(async (img) => {
+          await img.decode();
+          return img.currentSrc;
+        });
+        assert(
+          src.includes(width <= 640 ? "pantry-phone" : "pantry-morning"),
+          "Wrong hero artwork",
+        );
+        assert.equal(await page.locator(".phoneNav").isVisible(), width <= 760);
+        await page
+          .getByRole("button", { name: "Slide 2", exact: true })
+          .click();
+        assert.equal(
+          await page.locator(".hero .pill").getAttribute("href"),
+          path,
+        );
+      }
       if (route === path) {
         await page.getByText(product.name, { exact: true }).first().waitFor();
         assert.equal(

@@ -204,7 +204,8 @@ try {
   console.log(
     "Login, cart merge, isolation, admin, shipment, COD payment and duplicate checks passed",
   );
-  const client = await browser.newPage();
+  const customer = await browser.newContext();
+  const client = await customer.newPage();
   client.setDefaultTimeout(6000);
   await client.goto(base + "/account/access");
   await client.fill("[name=email]", email);
@@ -220,12 +221,13 @@ try {
     (await (await page.request.get(base + "/api/account")).json()).user,
     null,
   );
-  await client.reload();
-  await client.goto(reset);
-  await client.reload();
-  await client.fill("[name=password]", randomUUID());
-  await client.getByText("Update password").click();
-  await client.getByText(/invalid or expired/).waitFor();
+  // Open the used link as a new document, avoiding a hash-only navigation.
+  const replay = await customer.newPage();
+  await replay.goto(reset);
+  await replay.fill("[name=password]", randomUUID());
+  await replay.getByText("Update password").click();
+  await replay.getByText(/invalid or expired/).waitFor();
+  await replay.close();
   await client.goto(base + "/account");
   await client.fill("[name=email]", email);
   await client.fill("[name=password]", nextPassword);
