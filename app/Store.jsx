@@ -1,0 +1,791 @@
+"use client";
+import { useCompare, CompareBar, Watch, History } from "./Discovery";
+import { Estimate, Action } from "./Commerce";
+import Image from "next/image";
+import dynamic from "next/dynamic";
+import "./model.css";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Filters, Pagination } from "./Filters";
+import { ShopBar, Icon, Footer } from "./ShopBar";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import Add from "./products/[id]/AddToCartButton";
+const styles = {
+  coffee: ["#bf502c", "#f9ddae", "Bold & rich"],
+  tea: ["#255949", "#f7e8ba", "Light & aromatic"],
+  cocoa: ["#592f39", "#ffbaa0", "Deep & chocolatey"],
+  matcha: ["#aec46c", "#223e29", "Fresh & grassy"],
+};
+const money = (n, currency = "INR") =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency,
+    minimumFractionDigits: n % 100 ? 2 : 0,
+  }).format(n / 100);
+function Pack({ name }) {
+  const [backgroundColor, color, note] = styles[name.toLowerCase()] || [
+    "#e0a14b",
+    "#412419",
+    "Pantry collection",
+  ];
+  return (
+    <div className="pack" style={{ backgroundColor, color }} aria-hidden="true">
+      <strong>mora</strong>
+      <span>{name.toLowerCase()}</span>
+      <small>{note}</small>
+      <svg viewBox="0 0 200 90" fill="none" stroke="currentColor">
+        <circle cx="123" cy="36" r="23" />
+        {Array.from({ length: 16 }, (_, i) => (
+          <path
+            key={i}
+            d={`M-5 ${18 + i * 5} Q50 ${18 + i * 3} 105 ${61 + i * 4} T220 ${40 + i * 4} M90 ${51 + i * 4} Q140 ${30 + i * 5} 210 ${24 + i * 3}`}
+          />
+        ))}
+      </svg>
+    </div>
+  );
+}
+function ProductPhoto({ product, index = 0 }) {
+  const [broken, setBroken] = useState(false);
+  if (broken || !product.images?.[index]) return <Pack name={product.name} />;
+  return (
+    <Image
+      unoptimized
+      width={680}
+      height={680}
+      alt={product.name + " · " + (index + 1)}
+      src={product.images[index]}
+      referrerPolicy="no-referrer"
+      onError={() => setBroken(true)}
+    />
+  );
+}
+const ModelView = dynamic(() => import("./ModelView"), {
+  ssr: false,
+  loading: () => (
+    <div className="modelStage" role="status">
+      Loading 3D view…
+    </div>
+  ),
+});
+const defaultPalette = ["#e0a14b", "#412419", "Pantry collection"];
+function Gallery({ product }) {
+  const [index, setIndex] = useState(0);
+  const [model, setModel] = useState(false);
+  const zoom = useRef(null);
+  return (
+    <div className="photos">
+      <div className="viewSwitch" role="group" aria-label="Product view">
+        <button aria-pressed={!model} onClick={() => setModel(false)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="9" cy="10" r="2" />
+            <path d="m4 18 5-4 3 2 5-6 4 5" />
+          </svg>
+          Photos
+        </button>
+        <button aria-pressed={model} onClick={() => setModel(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10" />
+          </svg>
+          {product.modelUrl ? "3D view" : "3D pack"}
+        </button>
+      </div>
+      {model ? (
+        <ModelView
+          product={product}
+          palette={styles[product.name.toLowerCase()] || defaultPalette}
+          onPhoto={() => setModel(false)}
+        />
+      ) : (
+        <>
+          <button
+            className="art"
+            aria-label="Zoom product"
+            onClick={() => zoom.current.showModal()}
+          >
+            <ProductPhoto key={index} product={product} index={index} />
+            <span>Zoom ↗</span>
+          </button>
+          {product.images.length > 1 && (
+            <div className="thumbs">
+              {product.images.map((src, i) => (
+                <button
+                  key={i}
+                  aria-pressed={i === index}
+                  onClick={() => setIndex(i)}
+                >
+                  <ProductPhoto product={product} index={i} />
+                </button>
+              ))}
+            </div>
+          )}
+          <dialog className="zoom" ref={zoom} aria-label="Product preview">
+            <button
+              className="close"
+              aria-label="Close preview"
+              onClick={() => zoom.current.close()}
+            >
+              ×
+            </button>
+            <div className="art">
+              <ProductPhoto key={index} product={product} index={index} />
+            </div>
+          </dialog>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Hero({ products }) {
+  const [slide, setSlide] = useState(0);
+  if (!products.length) return null;
+  const first = products[slide % products.length],
+    second = products[(slide + 1) % products.length];
+
+  return (
+    <section className="hero">
+      <svg
+        className="land"
+        viewBox="0 0 1400 500"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <circle cx="1050" cy="184" r="136" fill="#ffbd65" />
+        <path
+          fill="#c1c999"
+          d="M0 410Q300 450 600 318T980 260Q1200 240 1400 90V500H0"
+        />
+        <path fill="#859e70" d="M0 375Q370 530 750 325T1400 285V500H0" />
+        <path
+          fill="#48745b"
+          d="M0 487Q400 475 675 370T1010 350Q1250 200 1400 218V500H0"
+        />
+        <path fill="#204b3c" d="M0 500Q390 490 790 410Q1100 370 1400 274V500" />
+        <g stroke="#afbc82" opacity=".55" fill="none">
+          {Array.from({ length: 19 }, (_, i) => (
+            <path
+              key={i}
+              d={`M${260 + i * 65} 505Q${570 + i * 47} 390 1440 ${272 + i * 7}`}
+            />
+          ))}
+        </g>
+        <path
+          fill="none"
+          stroke="#294b39"
+          strokeWidth="3"
+          d="M703 113q13 -5 22 6q3 -12 17 -14m-84 46q10 -3 16 4q4 -9 13 -10m571 -59q12 -6 21 5q3 -12 16 -15"
+        />
+      </svg>
+      <div className="copy">
+        <b>✳　 THE MORA PANTRY</b>
+        {slide === 0 ? (
+          <h1>
+            Slow mornings,
+            <br />
+            <i>better brews.</i>
+          </h1>
+        ) : (
+          <h1 className="featured">
+            Discover
+            <br />
+            <i>{first.name.toLowerCase()}</i>
+          </h1>
+        )}
+        <Link
+          className="pill"
+          href={slide ? "/products/" + first.id : "/products"}
+        >
+          {slide ? "View product" : "Shop collection"}　→
+        </Link>
+      </div>
+      <div className="duo" key={first.id}>
+        <Pack name={first.name} />
+        {first.id !== second.id && <Pack name={second.name} />}
+      </div>
+      {products.length > 1 && (
+        <div className="dots">
+          {products.slice(0, 4).map((p, i) => (
+            <button
+              key={p.id}
+              aria-label={"Slide " + (i + 1)}
+              aria-pressed={slide === i}
+              onClick={() => setSlide(i)}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+async function request(path, data) {
+  const res = await fetch(
+    "/api/" + path,
+    data
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        }
+      : {},
+  );
+  if (!res.headers.get("content-type")?.includes("json"))
+    throw Error("Store unavailable. Please reload.");
+  const result = await res.json();
+  if (!res.ok) throw Error(result.error || "Please try again.");
+  return result;
+}
+export default function Store({ selected, catalog }) {
+  const router = useRouter();
+  const compare = useCompare();
+  const [quote, setQuote] = useState(null),
+    [coupon, setCoupon] = useState(""),
+    [online, setOnline] = useState(false),
+    [method, setMethod] = useState("COD");
+  const [emailEnabled, setEmailEnabled] = useState(false);
+  const visible = catalog.products;
+  const [items, setItems] = useState([]),
+    [busy, setBusy] = useState(true),
+    [error, setError] = useState(""),
+    [step, setStep] = useState("bag"),
+    [order, setOrder] = useState("");
+  const dialog = useRef(null);
+  const home = usePathname() === "/";
+  const [account, setAccount] = useState(null),
+    [pin, setPin] = useState(""),
+    [recent, setRecent] = useState([]);
+  async function save(productId) {
+    if (!account) {
+      router.push("/account");
+      return;
+    }
+    try {
+      const { saved } = await request("account", { action: "save", productId });
+      setAccount({ ...account, saved });
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+  useEffect(() => {
+    let live = true;
+    request("account")
+      .then(({ user }) => {
+        if (live) setAccount(user);
+      })
+      .catch(() => {
+        if (live) setError("Account unavailable.");
+      });
+    request("cart")
+      .then((bag) => {
+        try {
+          const ids = JSON.parse(localStorage.getItem("recent") || "[]");
+          if (selected)
+            localStorage.setItem(
+              "recent",
+              JSON.stringify(
+                [selected, ...ids.filter((i) => i !== selected)].slice(0, 6),
+              ),
+            );
+          if (live) {
+            setPin(localStorage.getItem("pin") || "");
+            setRecent(ids);
+          }
+        } catch {}
+
+        if (live) {
+          setOnline(bag.online);
+          setEmailEnabled(bag.emailEnabled);
+          setItems(bag.items);
+          setBusy(false);
+        }
+      })
+      .catch(() => {
+        if (live) setError("Store unavailable. Please reload.");
+      });
+    return () => {
+      live = false;
+    };
+  }, [selected]);
+  function open(next) {
+    setStep(next);
+    dialog.current.showModal();
+  }
+  async function change(data, checkout = false) {
+    setBusy(true);
+    setError("");
+    try {
+      const result = await request("cart", data);
+      setQuote(null);
+      setCoupon("");
+      setItems(result.items);
+      if (result.order) {
+        setOrder(result.order);
+        setMethod(result.online ? "ONLINE" : "COD");
+        open("done");
+      } else open(checkout ? "checkout" : "bag");
+      if (result.order) router.refresh();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  const total = items.reduce((n, i) => n + i.pricePaise * i.quantity, 0);
+  return (
+    <>
+      <ShopBar
+        account={account}
+        count={items.reduce((n, i) => n + i.quantity, 0)}
+        openBag={() => open("bag")}
+        categories={catalog.categories}
+        query={catalog.filters?.q}
+        pin={pin}
+        setPin={setPin}
+      />
+      <main className={!home && !selected ? "results" : ""}>
+        {!selected ? (
+          <>
+            {home ? (
+              <>
+                <Hero products={visible} />
+                <div className="shelf" id="shop">
+                  <h2>Pantry picks</h2>
+                  <Link href="/products">View all →</Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="crumb">
+                  <Link href="/">Home</Link> / Products
+                </div>
+                <Filters
+                  key={JSON.stringify(catalog.filters)}
+                  catalog={catalog}
+                />
+              </>
+            )}
+          </>
+        ) : (
+          <div className="crumb">
+            <Link href="/">Home</Link> /{" "}
+            <Link href="/products">All products</Link> / {visible[0].name}
+          </div>
+        )}
+        {error && <p role="alert">{error}</p>}
+        {catalog.corrected && (
+          <p role="status">No exact matches. Showing similar products.</p>
+        )}
+        {!visible.length ? (
+          <p role="status">
+            No matching products. <Link href="/products">Clear filters →</Link>
+          </p>
+        ) : null}
+        <div className={selected ? "detail" : "grid"}>
+          {visible.map((p) => (
+            <article key={p.id}>
+              <button
+                className="wish"
+                aria-label={"Save " + p.name}
+                aria-pressed={!!account?.saved.includes(p.id)}
+                onClick={() => save(p.id)}
+              >
+                <Icon name="heart" filled={account?.saved.includes(p.id)} />
+              </button>
+              {selected ? (
+                <Gallery key={p.id} product={p} />
+              ) : (
+                <Link
+                  className="art"
+                  href={"/products/" + p.id}
+                  aria-label={p.name}
+                >
+                  <ProductPhoto product={p} />
+                </Link>
+              )}
+              <div className="productInfo">
+                <div className="meta">
+                  {p.brand || p.category}
+                  {p.rating != null && <span>★ {p.rating} / 5</span>}
+                </div>
+                {selected ? (
+                  <>
+                    <h1>{p.name}</h1>
+                    <strong className="productPrice">
+                      {money(p.pricePaise, p.currency)}
+                    </strong>
+                    <p>
+                      {p.inStock && p.stock > 0
+                        ? p.stock + " in stock"
+                        : "Out of stock"}{" "}
+                      · {p.sku}
+                    </p>
+                    {catalog.variants?.length > 0 && (
+                      <div className="variants">
+                        {catalog.variants.map((v) => (
+                          <Link
+                            key={v.id}
+                            aria-current={v.id === p.id ? "page" : undefined}
+                            href={"/products/" + v.id}
+                          >
+                            {v.variantName}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                    {p.description && <p className="specs">{p.description}</p>}
+                    <p>Payment on delivery</p>
+                    <Estimate pin={pin} />
+                  </>
+                ) : (
+                  <h3>
+                    <Link href={"/products/" + p.id}>
+                      {p.name.toLowerCase()} {p.variantName}
+                    </Link>
+                  </h3>
+                )}
+                <div className="line purchase">
+                  {!selected && money(p.pricePaise, p.currency)}
+                  <Add
+                    product={p}
+                    busy={busy}
+                    add={(productId) => change({ productId })}
+                  />
+                  {selected &&
+                  p.inStock &&
+                  p.stock > 0 &&
+                  p.currency === "INR" ? (
+                    <button
+                      className="pill"
+                      disabled={busy}
+                      onClick={() => change({ productId: p.id }, true)}
+                    >
+                      Buy now
+                    </button>
+                  ) : null}
+                </div>
+                <div className="compareChoice">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={compare.ids.includes(p.id)}
+                      disabled={
+                        compare.ids.length >= 4 && !compare.ids.includes(p.id)
+                      }
+                      onChange={() => compare.toggle(p.id)}
+                    />{" "}
+                    Compare
+                  </label>
+                  {selected ? (
+                    <Watch key={p.id} account={account} product={p} />
+                  ) : null}
+                </div>
+                {selected ? (
+                  <small>
+                    Buy now adds one to your bag and opens checkout for the full
+                    bag.
+                  </small>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
+        {selected ? (
+          <section className="reviews">
+            <h2>Customer reviews</h2>
+            {catalog.reviews.length === 0 ? (
+              <p>No published reviews yet.</p>
+            ) : (
+              catalog.reviews.map((r) => (
+                <article key={r.id}>
+                  <strong>{r.stars} ★ · Verified purchase</strong>
+                  <p>{r.body}</p>
+                  {account?.verifiedEmail && (
+                    <Action action="report" id={r.id} label="Report review" />
+                  )}
+                </article>
+              ))
+            )}
+            <p>
+              Review delivered purchases in{" "}
+              <Link href="/account">My orders</Link>.
+            </p>
+          </section>
+        ) : null}
+        {home && (
+          <>
+            <section className="shelf categories">
+              <h2>Shop by category</h2>
+              {catalog.categories.map((c) => (
+                <Link
+                  key={c}
+                  href={"/products?category=" + encodeURIComponent(c)}
+                >
+                  {c} ↗
+                </Link>
+              ))}
+            </section>
+            {recent.some((id) => visible.some((p) => p.id === id)) && (
+              <section className="related">
+                <h2>Recently viewed</h2>
+                {recent
+                  .map((id) => visible.find((p) => p.id === id))
+                  .filter(Boolean)
+                  .map((p) => (
+                    <Link className="add" key={p.id} href={"/products/" + p.id}>
+                      {p.name}
+                    </Link>
+                  ))}
+              </section>
+            )}
+            <section className="latest">
+              <h2>New arrivals</h2>
+              {[...visible]
+                .sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
+                .slice(0, 3)
+                .map((p) => (
+                  <Link key={p.id} href={"/products/" + p.id}>
+                    {p.name}　{money(p.pricePaise, p.currency)} →
+                  </Link>
+                ))}
+            </section>
+          </>
+        )}
+        {!selected && !home && <Pagination catalog={catalog} />}
+        <History account={account} selected={selected} home={home} />
+        {catalog.together?.length > 0 && (
+          <section className="related">
+            <h2>Frequently bought together</h2>
+            {catalog.together.map((p) => (
+              <Link className="add" href={"/products/" + p.id} key={p.id}>
+                {p.name} {p.variantName} · {money(p.pricePaise, p.currency)}
+              </Link>
+            ))}
+          </section>
+        )}
+        {catalog.related?.length > 0 && (
+          <section className="related">
+            <h2>More from the pantry</h2>
+            {catalog.related.map((p) => (
+              <Link className="add" href={"/products/" + p.id} key={p.id}>
+                {p.name} · {money(p.pricePaise, p.currency)}
+              </Link>
+            ))}
+          </section>
+        )}
+      </main>
+      <CompareBar compare={compare} />
+      <Footer />
+      <dialog
+        ref={dialog}
+        onClose={() => {
+          if (!busy) setError("");
+        }}
+      >
+        <button
+          className="close"
+          aria-label="Close"
+          onClick={() => dialog.current.close()}
+        >
+          ×
+        </button>
+        {step === "story" ? (
+          <>
+            <h2>Our story</h2>
+            <p>
+              Mora is a small collection built around a quiet part of the day.
+              The kettle clicks off, the cup warms your hands, and for a few
+              minutes there’s only the aroma of your favourite brew.
+            </p>
+          </>
+        ) : step === "done" ? (
+          <>
+            <h2>Order placed</h2>
+            {method === "ONLINE" && (
+              <>
+                <Action action="pay" id={order} label="Pay with Razorpay" />
+                <Link href="/account">Check payment status in orders →</Link>
+              </>
+            )}
+            <p>
+              {method === "ONLINE" ? "Payment pending." : "Pay on delivery."}{" "}
+              Your reference is {order}.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>{step === "bag" ? "Your bag" : "Checkout"}</h2>
+            {!items.length ? (
+              <p>Your bag is empty.</p>
+            ) : (
+              <>
+                {items.map((i) => (
+                  <div className="row" key={i.productId}>
+                    <span>{i.name.toLowerCase()}</span>
+                    {step === "bag" && (
+                      <button
+                        disabled={busy}
+                        aria-label={"Decrease " + i.name}
+                        onClick={() =>
+                          change({ productId: i.productId, delta: -1 })
+                        }
+                      >
+                        −
+                      </button>
+                    )}
+                    {i.quantity}
+                    {step === "bag" && (
+                      <button
+                        disabled={busy}
+                        aria-label={"Increase " + i.name}
+                        onClick={() => change({ productId: i.productId })}
+                      >
+                        +
+                      </button>
+                    )}
+                    {money(i.pricePaise * i.quantity)}
+                  </div>
+                ))}
+                {step === "checkout" && (
+                  <form
+                    className="commerce"
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      setError("");
+                      try {
+                        setQuote(
+                          await request("cart", { quote: true, items, coupon }),
+                        );
+                      } catch (e) {
+                        setError(e.message);
+                      }
+                    }}
+                  >
+                    <input
+                      aria-label="Coupon code"
+                      placeholder="Coupon code"
+                      value={coupon}
+                      onChange={(e) => {
+                        setCoupon(e.target.value);
+                        setQuote(null);
+                      }}
+                    />
+                    <button className="add">Apply code</button>
+                  </form>
+                )}
+                {quote?.saving > 0 && <p>Discount −{money(quote.saving)}</p>}
+                <h3>Total　{money(quote?.totalPaise ?? total)}</h3>
+                {step === "bag" ? (
+                  <button
+                    className="pill"
+                    disabled={busy}
+                    onClick={() => setStep("checkout")}
+                  >
+                    Checkout →
+                  </button>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      change({
+                        ...Object.fromEntries(new FormData(e.currentTarget)),
+                        checkout: true,
+                        method,
+                        coupon: quote?.coupon,
+                        expected: quote?.totalPaise,
+                        items,
+                      });
+                    }}
+                  >
+                    <input
+                      aria-label="Full name"
+                      defaultValue={account?.name}
+                      name="customer"
+                      placeholder="Full name"
+                      required
+                      maxLength={100}
+                    />
+                    <input
+                      aria-label="Phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="10-digit mobile number"
+                      pattern="[0-9]{10}"
+                      required
+                    />
+                    {emailEnabled &&
+                      (account?.verifiedEmail ? (
+                        <small>Order updates go to your verified email.</small>
+                      ) : (
+                        <input
+                          type="email"
+                          autoComplete="email"
+                          aria-label="Email for order updates (optional)"
+                          name="receiptEmail"
+                          maxLength={254}
+                          placeholder="Email for updates (optional)"
+                        />
+                      ))}
+                    {account?.addresses.length > 0 && (
+                      <select
+                        aria-label="Saved address"
+                        onChange={(e) =>
+                          (e.target.form.elements.address.value =
+                            e.target.value)
+                        }
+                      >
+                        <option value="">Choose saved address</option>
+                        {account.addresses.map((a) => (
+                          <option key={a}>{a}</option>
+                        ))}
+                      </select>
+                    )}
+                    <textarea
+                      aria-label="Delivery address"
+                      placeholder={
+                        pin
+                          ? "Address, city and PIN " + pin
+                          : "Delivery address, city and PIN code"
+                      }
+                      name="address"
+                      minLength={10}
+                      maxLength={500}
+                      required
+                    />
+                    {online && account?.verifiedEmail && (
+                      <label>
+                        Payment method{" "}
+                        <select
+                          value={method}
+                          onChange={(e) => setMethod(e.target.value)}
+                        >
+                          <option value="COD">Cash on delivery</option>
+                          <option value="ONLINE">
+                            Razorpay · UPI, cards or net banking
+                          </option>
+                        </select>
+                      </label>
+                    )}
+                    <button
+                      className="pill"
+                      disabled={busy || (!!coupon && !quote)}
+                    >
+                      {method === "ONLINE"
+                        ? "Place order · Pay online"
+                        : "Place order · Cash on delivery"}
+                    </button>
+                    <button type="button" onClick={() => setStep("bag")}>
+                      Back to bag
+                    </button>
+                  </form>
+                )}
+              </>
+            )}
+          </>
+        )}
+        {error && <p role="alert">{error}</p>}
+      </dialog>
+    </>
+  );
+}

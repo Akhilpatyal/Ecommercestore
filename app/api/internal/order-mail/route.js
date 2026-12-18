@@ -1,0 +1,38 @@
+import { reconcile } from "../../../../lib/settle";
+import { timingSafeEqual } from "node:crypto";
+import { prisma } from "../../../../lib/prisma";
+import { mailConfig } from "../../../../lib/mail.mjs";
+import { deliverDue } from "../../../../lib/order-mail.mjs";
+
+export async function POST(request) {
+  const secret = process.env.ORDER_MAIL_SECRET;
+  const auth = Buffer.from(request.headers.get("authorization") || "");
+  const expected = Buffer.from("Bearer " + secret);
+  if (
+    !secret ||
+    secret.length < 32 ||
+    auth.length !== expected.length ||
+    !timingSafeEqual(auth, expected)
+  )
+    return new Response(null, { status: 403 });
+  const pending = await prisma.purchase.findMany({
+    where: {
+      method: "ONLINE",
+      OR: [
+        {
+          status: "AWAITING_PAYMENT",
+          createdAt: { lt: new Date(Date.now() - 1800000) },
+        },
+        { refundPending: { gt: 0 } },
+      ],
+    },
+    orderBy: { createdAt: "asc" },
+    take: 10,
+  });
+  const checks = await Promise.allSettled(pending.map(reconcile));
+  return Response.json({
+    checked: pending.length,
+    failed: checks.filter((c) => c.status === "rejected").length,
+    sent: await deliverDue(prisma, mailConfig(process.env)),
+  });
+}

@@ -1,0 +1,129 @@
+.results {
+  display: grid;
+  grid-template-columns: 234px minmax(0, 1fr);
+  gap: 0 30px;
+  align-items: start;
+}
+.results .crumb,
+.resulthead,
+.chips {
+  grid-column: 1/-1;
+}
+.crumb {
+  color: #586860;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.resulthead,
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.resulthead {
+  margin: 20px 0;
+}
+.resulthead h1 {
+  font:
+    650 28px/1.25 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0 auto 0 0;
+  overflow-wrap: anywhere;
+}
+.resulthead small {
+  font-size: 16px;
+  color: #52675d;
+}
+.chips a {
+  padding: 7px 14px;
+  background: var(--tone);
+  border-radius: 24px;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+.sidebar {
+  grid-row: 4 / span 4;
+  grid-column: 1;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.results :is(.grid, .pagination, p) {
+  grid-column: 2;
+}
+.results .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.results .grid h3 {
+  font-size: 19px;
+}
+.refine {
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  grid-template-columns: minmax(0, 1fr);
+}
+.refine h2 {
+  font-size: 20px;
+}
+.refine select,
+.refine input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  font-weight: 400;
+  border-radius: 8px;
+}
+.refine input {
+  accent-color: var(--ink);
+}
+.refine input[type="range"] {
+  padding: 0 !important;
+  margin: 14px 0;
+}
+.refine fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.drawer {
+  margin: 0 0 0 auto;
+  min-height: 100dvh;
+  border-radius: 0;
+}
+.drawer .close {
+  float: none;
+  display: block;
+  margin-left: auto;
+}
+.mobileFilter {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .results .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .results {
+    display: block;
+  }
+  .resulthead h1 {
+    width: 100%;
+    font-size: 23px;
+  }
+  .mobileFilter {
+    display: inline-flex;
+  }
+  .resulthead select {
+    margin-left: auto;
+  }
+  .sidebar {
+    display: none;
+  }
+}

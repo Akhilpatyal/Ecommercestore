@@ -1,0 +1,143 @@
+.shopbar .lookup {
+  position: relative;
+}
+#matches:not([hidden]) {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  box-shadow: 0 12px 32px #2e251526;
+  border-radius: 12px;
+  max-height: 48vh;
+  overflow: auto;
+  padding: 6px;
+}
+#matches a[role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  gap: 10px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+#matches small {
+  display: block;
+}
+#matches a:hover,
+#matches [aria-selected="true"] {
+  background: var(--tone);
+}
+.compareChoice {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.compareChoice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.compareChoice input,
+#alerts input {
+  accent-color: var(--ink);
+  width: 16px;
+  height: 16px;
+}
+.comparebar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  background: var(--ink);
+  color: white;
+  display: flex;
+  align-items: center;
+  border-radius: 28px;
+  padding: 4px 12px;
+  box-shadow: 0 5px 20px #28170640;
+  white-space: nowrap;
+}
+.comparebar button {
+  padding: 10px;
+  color: inherit;
+}
+.compareSheet {
+  width: min(94vw, 850px);
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.compareSheet::backdrop {
+  background: #18100c80;
+}
+.compareSheet .tablebox {
+  overflow: auto;
+  margin-top: 18px;
+}
+.compareSheet td,
+.compareSheet th {
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.compareSheet td {
+  min-width: 155px;
+}
+.compareSheet th button {
+  padding: 4px 10px;
+}
+.textLink {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: 14px 10px 14px 0;
+  font-size: 14px;
+}
+.viewer.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.viewer.expanded .modelStage {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.viewer.expanded .modelControls {
+  justify-content: center;
+  padding: 8px 8px max(14px, env(safe-area-inset-bottom));
+}
+body:has(.viewer.expanded) {
+  overflow: hidden;
+}
+.modelControls {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .modelControls span {
+    width: 100%;
+  }
+  .modelControls button {
+    padding: 7px 9px;
+  }
+  body:has(.detail) .comparebar {
+    bottom: 90px;
+  }
+  .compareSheet {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,121 @@
+.photos {
+  position: relative;
+}
+.viewSwitch,
+.modelControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.viewSwitch {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  background: var(--paper);
+  padding: 4px;
+  border-radius: 30px;
+  box-shadow: 0 2px 12px #30241012;
+}
+.viewSwitch button,
+.modelControls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 36px;
+}
+.viewSwitch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.viewSwitch svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+}
+.modelStage {
+  background:
+    radial-gradient(ellipse 34% 5% at 50% 88%, #7c524839, transparent), #efe3d6;
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.modelCanvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.modelCanvas:focus-visible {
+  outline-offset: -4px;
+}
+.modelCanvas:active {
+  cursor: grabbing;
+}
+.modelCanvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.modelControls {
+  margin-top: 10px;
+}
+.modelControls span {
+  font-size: 14px;
+  margin-right: auto;
+}
+.modelControls button {
+  border: 1px solid var(--border);
+  min-width: 40px;
+  height: 40px;
+}
+.modelControls button:hover {
+  background: var(--tone);
+}
+.modelError {
+  position: absolute;
+  background: var(--paper);
+  inset: 0;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  gap: 12px;
+}
+.modelError button {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .photos .art:not(.zoom .art),
+  .modelStage {
+    aspect-ratio: 1.05;
+  }
+  .photos .art:not(.zoom .art) > .pack {
+    height: 67%;
+    margin-top: 16px;
+  }
+  .viewSwitch {
+    left: 8px;
+    top: 8px;
+  }
+  .viewSwitch button {
+    padding: 7px 10px;
+  }
+  .modelCanvas {
+    top: 20px;
+  }
+  .modelStage {
+    background-position: center 8px;
+  }
+}

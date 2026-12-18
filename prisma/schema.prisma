@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  interests    Interest[]
+  description  String     @default("")
+  images       String[]   @default([])
+  variantGroup String?
+  variantName  String?
+  revision     Int        @default(0)
+  lowStockAt   Int        @default(5)
+  id           Int        @id @default(autoincrement())
+  sku          String     @unique
+  name         String
+  category     String
+  pricePaise   Int
+  currency     String     @default("USD")
+  stock        Int        @default(0)
+  rating       Float?
+  tags         String[]   @default([])
+  inStock      Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  brand     String?
+  published Boolean    @default(true)
+  cartItems CartItem[]
+
+  @@index([variantGroup])
+  @@index([published, category, id])
+}
+
+model Cart {
+  userId String?    @unique
+  owner  User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id     String     @id @default(uuid())
+  items  CartItem[]
+}
+
+model CartItem {
+  id        Int      @id @default(autoincrement())
+  cartId    String
+  productId Int
+  quantity  Int      @default(1)
+  updatedAt DateTime @updatedAt
+
+  cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@unique([cartId, productId])
+}
+
+model Purchase {
+  method        String      @default("COD")
+  linkId        String?     @unique
+  payUrl        String?
+  paymentId     String?     @unique
+  refunded      Int         @default(0)
+  refundPending Int         @default(0)
+  refundRef     String?
+  refundId      String?     @unique
+  coupon        String?
+  discount      Int         @default(0)
+  reason        String?
+  deliveredAt   DateTime?
+  awb           String?
+  status        String      @default("PLACED")
+  trackingUrl   String?
+  paidAt        DateTime?
+  history       OrderStep[]
+  receiptEmail  String?
+  notifications OrderMail[]
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  id            String      @id @default(uuid())
+  customer      String
+  phone         String
+  address       String
+  items         Json
+  totalPaise    Int
+  createdAt     DateTime    @default(now())
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([userId, createdAt])
+}
+
+model User {
+  syncHistory  Boolean      @default(false)
+  interests    Interest[]
+  cart         Cart?
+  verifiedAt   DateTime?
+  links        AccessLink[]
+  id           String       @id @default(uuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  role         String       @default("CUSTOMER")
+  saved        Int[]        @default([])
+  addresses    String[]     @default([])
+  sessions     Session[]
+  orders       Purchase[]
+}
+
+model Session {
+  digest  String   @id
+  userId  String
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires DateTime
+
+  @@index([expires])
+}
+
+model LoginWindow {
+  key     String   @id
+  count   Int
+  expires DateTime
+}
+
+model AccessLink {
+  digest  String   @id
+  userId  String
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind    String
+  expires DateTime
+
+  @@unique([userId, kind])
+  @@index([expires])
+}
+
+model OrderMail {
+  id       String    @id @default(uuid())
+  orderId  String
+  order    Purchase  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  eventKey String    @unique
+  event    Json
+  mode     String
+  attempts Int       @default(0)
+  due      DateTime  @default(now())
+  sentAt   DateTime?
+
+  @@index([mode, sentAt, due])
+}
+
+model ProductChange {
+  id            Int      @id @default(autoincrement())
+  productId     Int
+  actorId       String?
+  orderId       String?
+  reason        String
+  stockDelta    Int
+  balance       Int
+  pricePaise    Int
+  previousPrice Int?
+  changes       Json
+  createdAt     DateTime @default(now())
+
+  @@index([productId, id])
+}
+
+model OrderStep {
+  id        Int      @id @default(autoincrement())
+  orderId   String
+  order     Purchase @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actorId   String
+  status    String
+  createdAt DateTime @default(now())
+
+  @@unique([orderId, status])
+}
+
+model Coupon {
+  code    String   @id
+  percent Boolean
+  value   Int
+  minimum Int
+  limit   Int
+  used    Int      @default(0)
+  starts  DateTime
+  ends    DateTime
+  active  Boolean  @default(true)
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  productId Int
+  orderId   String
+  stars     Int
+  body      String
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+
+  @@unique([productId, userId])
+  @@index([productId, status])
+}
+
+model CommerceEvent {
+  id        String   @id
+  kind      String
+  actor     String
+  orderId   String?
+  amount    Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Interest {
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId  Int
+  product    Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  viewedAt   DateTime?
+  watchPrice Int?
+  watchStock Boolean   @default(false)
+
+  @@id([userId, productId])
+  @@index([userId, viewedAt])
+}

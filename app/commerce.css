@@ -1,0 +1,84 @@
+.commerce {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0;
+}
+.commerce :is(input:not([type="checkbox"]), textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 130px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.commerce :is(span, small) {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.commerce label {
+  font-size: 14px;
+}
+.reviews {
+  margin: 28px auto;
+  max-width: 1160px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+.reviews article,
+.ops article {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.reviews a,
+.ops a {
+  text-decoration: underline;
+}
+.ops {
+  padding: 20px 0 64px;
+}
+.ops h1 {
+  font:
+    600 30px "Segoe UI",
+    Arial;
+  letter-spacing: -1px;
+  margin: 24px 0;
+}
+.ops h2 {
+  margin: 28px 0 14px;
+  font-size: 22px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 10px;
+}
+.kpis div {
+  padding: 15px;
+  background: var(--tone);
+  border-radius: 10px;
+}
+.kpis strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 6px;
+}
+.ops .commerce label {
+  display: grid;
+  gap: 6px;
+}
+.ops .commerce label input {
+  flex: auto;
+  max-width: 160px;
+}
+.ops meter {
+  width: 100%;
+  height: 20px;
+}
+.ops .line {
+  flex-wrap: wrap;
+}
+.ops .line .commerce {
+  margin: 0;
+}

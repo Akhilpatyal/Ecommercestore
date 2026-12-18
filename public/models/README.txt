@@ -1,0 +1,1 @@
+To replace the illustrated pouch for a product, place its self-contained GLB here as <numeric-product-id>.glb, for example 1.glb. Use an uncompressed static model, centered and facing +Z. Include all textures inside the file. Redeploy after adding models.
