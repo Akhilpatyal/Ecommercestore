@@ -670,38 +670,3 @@
     transition: none;
   }
 }
-@media (min-width: 961px) and (min-aspect-ratio: 11/10) {
-  .luxeArt::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 51.171875%;
-    height: 35.15625%;
-    background: url("/mora-arch.svg") center/100% 100% no-repeat;
-    pointer-events: none;
-  }
-  .luxeHome {
-    top: 8.8%;
-    left: 23.958%;
-    transform: translateX(-50%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: auto;
-    height: 7.2%;
-    color: #081c12;
-    font:
-      bold 4.5cqw/1 Georgia,
-      serif;
-    letter-spacing: -0.065em;
-  }
-  .luxeHome sup {
-    font:
-      normal 1.85cqw Georgia,
-      serif;
-    align-self: flex-start;
-    color: #a86921;
-    margin-left: 0.18em;
-  }
-}
