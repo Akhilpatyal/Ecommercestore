@@ -95,7 +95,21 @@ export default function Account() {
         <main className="signin">
           <h1>{register ? "Create an account" : "Welcome back"}</h1>
           <p>Keep your orders, addresses and wishlist together.</p>
-          {data.googleEnabled && <Google />}
+          {data.googleEnabled && (
+            <>
+              <Google />
+              <div
+                style={{
+                  textAlign: "center",
+                  fontSize: 13,
+                  marginBottom: 12,
+                  color: "#53665e",
+                }}
+              >
+                or continue with email
+              </div>
+            </>
+          )}
           <form onSubmit={form(register ? "register" : "login")}>
             {register && (
               <label>
