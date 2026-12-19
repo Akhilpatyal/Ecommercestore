@@ -98,6 +98,7 @@ model GoogleIdentity {
 }
 
 model User {
+  emailPreference EmailPreference?
   googleIdentity GoogleIdentity?
   syncHistory  Boolean      @default(false)
   interests    Interest[]
@@ -230,4 +231,31 @@ model Interest {
 
   @@id([userId, productId])
   @@index([userId, viewedAt])
+}
+
+model EmailPreference {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topics String[] @default([])
+  token String @unique
+  changedAt DateTime @default(now())
+  nextCheck DateTime @default(now())
+  lastSent DateTime?
+  messages CampaignMail[]
+
+  @@index([nextCheck])
+}
+
+model CampaignMail {
+  id String @id @default(uuid())
+  userId String
+  preference EmailPreference @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  topic String
+  event String
+  mode String
+  attempts Int @default(0)
+  due DateTime @default(now())
+  sentAt DateTime?
+
+  @@unique([userId, mode, topic, event])
 }

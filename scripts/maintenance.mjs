@@ -26,14 +26,25 @@ do {
       signal: AbortSignal.timeout(55000),
     });
     if (!r.ok) throw Error();
-    const { checked, failed, sent, mailFailed = 0 } = await r.json();
+    const {
+      checked,
+      failed,
+      sent,
+      mailFailed = 0,
+      campaignChecked = 0,
+      campaignSent = 0,
+      campaignFailed = 0,
+    } = await r.json();
     console.log(new Date().toISOString(), {
       checked,
       failed,
       sent,
       mailFailed,
+      campaignChecked,
+      campaignSent,
+      campaignFailed,
     });
-    process.exitCode = failed || mailFailed ? 1 : 0;
+    process.exitCode = failed || mailFailed || campaignFailed ? 1 : 0;
   } catch {
     console.error(new Date().toISOString(), "Maintenance request failed");
     process.exitCode = 1;

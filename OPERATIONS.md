@@ -7,3 +7,22 @@ Run from the ecommerce folder. Keep database archives private. They contain cust
 - In Admin, use Import or export inventory. Download batches of 100 INR products. Preview before saving. Keep each SKU and revision paired. A blank revision creates a product. Re-export if concurrent changes are reported.
 - Order downloads use historical INR totals. Review non-Latin product names for font coverage. GST invoices require separate tax configuration.
 - Customers can opt into synced history in Account. Disabling it clears synced views. Watch updates appear in Account. No marketing email is sent.
+
+## Optional customer emails
+
+Customers can choose five topics at /account#emails after verifying their email address. All five start off. The settings cover bag reminders, price drops, restocks, review invitations and recommendations. Watching a product alone does not grant consent. The confirmation link and one-click POST turn off all optional messages. Receipts, password resets and other account messages stay separate.
+
+### Release and activation
+
+1. Back up the database and apply migration 20261219000100_email_preferences before deploying the new app. Keep MARKETING_EMAILS unset or false for the first deployment and for every preview.
+2. Run npm test and npm run build. Run node campaigns.smoke.mjs against an isolated local ecommerce database on loopback with no other subscribers or pending payments. It opens a local server on port 3117, uses MAIL_MODE=local, creates fixtures and removes them on completion. Never use production data for this test.
+3. Confirm the production sender, MAIL_MODE=resend, MAIL_FROM, RESENDMAIL and HTTPS APP_ORIGIN. Verify that one authenticated scheduler already calls /api/internal/order-mail as described in VERCEL.md. This deployment does not provision a scheduler. Keep the existing order job running even when campaigns are disabled.
+4. Once ready for live delivery, set MARKETING_EMAILS=true in Production and redeploy. Verify delivery with an opted-in test inbox. To pause optional delivery, set the flag to false and redeploy. This keeps preferences and order processing intact.
+5. Monitor campaignChecked, campaignSent and campaignFailed on every run. The worker checks up to five eligible subscribers per run. Each profile is checked at most every 15 minutes during normal operation. Delivery attempts retry after one and two hours while still eligible, with three attempts maximum. Inspect exhausted CampaignMail records with attempts >= 3 and sentAt null. Keep logs and database exports private. Unsubscribe URLs are bearer links and must not be logged.
+
+### Timing and eligibility
+
+- A bag reminder requires 4 to 72 hours of inactivity on the newest remaining cart line and enough stock for the whole bag.
+- Watched products must be published, purchasable and in INR. Price emails are sent once per product and reduced price. Restock emails are sent once per product watched while unavailable.
+- Recommendations start two days after delivery and use another available item in the same category. Review invitations start after three days and skip reviewed products. Both consider the latest five delivered, unrefunded orders within 14 days.
+- Only bag lines updated and orders delivered since the most recent preference save qualify. A subscriber can receive at most one optional message per 24 hours. Delivery history is separate per mode. The unsubscribe page needs no login and a plain GET never changes preferences.

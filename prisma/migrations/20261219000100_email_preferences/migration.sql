@@ -1,0 +1,22 @@
+BEGIN;
+CREATE TABLE "EmailPreference" (
+ "userId" TEXT PRIMARY KEY REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+ "topics" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+ "token" TEXT NOT NULL UNIQUE,
+ "changedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ "nextCheck" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ "lastSent" TIMESTAMP(3)
+);
+CREATE INDEX "EmailPreference_nextCheck_idx" ON "EmailPreference"("nextCheck");
+CREATE TABLE "CampaignMail" (
+ "id" TEXT PRIMARY KEY,
+ "userId" TEXT NOT NULL REFERENCES "EmailPreference"("userId") ON DELETE CASCADE ON UPDATE CASCADE,
+ "topic" TEXT NOT NULL,
+ "event" TEXT NOT NULL,
+ "mode" TEXT NOT NULL,
+ "attempts" INTEGER NOT NULL DEFAULT 0,
+ "due" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ "sentAt" TIMESTAMP(3),
+ UNIQUE ("userId","mode","topic","event")
+);
+COMMIT;

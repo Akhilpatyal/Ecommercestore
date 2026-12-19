@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { BagAction, ShareList } from "./Shopping";
+import EmailPreferences from "./EmailPreferences";
 import SignIn from "./SignIn";
 import Google from "./Google";
 import { OrderTools } from "../Commerce";
@@ -135,6 +136,7 @@ export default function Account() {
           <a href="#orders">Orders</a>
           <a href="#saved">Wishlist</a>
           <a href="#alerts">Product alerts</a>
+          <a href="#emails">Email preferences</a>
           <a href="#addresses">Addresses</a>
           <a href="#profile">Profile</a>
           {user.verifiedAt && ["ADMIN", "CATALOG"].includes(user.role) && (
@@ -195,6 +197,7 @@ export default function Account() {
             ))}
           </section>
           <Preferences />
+          <EmailPreferences verified={Boolean(user.verifiedAt)} />
           <section id="saved">
             <h2>Wishlist</h2>
             <ShareList

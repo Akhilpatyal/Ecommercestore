@@ -1,3 +1,4 @@
+import { runCampaigns } from "../../../../lib/campaigns.mjs";
 import { reconcile } from "../../../../lib/settle";
 import { timingSafeEqual } from "node:crypto";
 import { prisma } from "../../../../lib/prisma";
@@ -38,9 +39,17 @@ async function run(request, secret) {
     take: 10,
   });
   const checks = await Promise.allSettled(pending.map(reconcile));
+  const config = mailConfig(process.env);
+  const orders = await deliverDue(prisma, config);
+  const campaigns = await runCampaigns(
+    prisma,
+    config,
+    process.env.MARKETING_EMAILS === "true",
+  );
   return Response.json({
     checked: pending.length,
     failed: checks.filter((c) => c.status === "rejected").length,
-    ...(await deliverDue(prisma, mailConfig(process.env))),
+    ...orders,
+    ...campaigns,
   });
 }
