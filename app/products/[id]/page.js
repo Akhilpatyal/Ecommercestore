@@ -1,3 +1,4 @@
+import { reviewDigest } from "../../../lib/concierge-model.mjs";
 import { boughtTogether } from "../../../lib/discovery.mjs";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -102,7 +103,14 @@ async function Detail({ params }) {
       />
       <Store
         selected={product.id}
-        catalog={{ products: [product], variants, related, reviews, together }}
+        catalog={{
+          products: [product],
+          variants,
+          related,
+          reviews,
+          digest: reviews.length >= 2 ? reviewDigest(reviews) : null,
+          together,
+        }}
       />
     </>
   );

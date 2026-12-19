@@ -63,6 +63,9 @@ export default function Account() {
           "Check your inbox for a verification link. Requests are limited to three per 15 minutes.",
         );
       if (action === "logout") {
+        try {
+          sessionStorage.removeItem("mora-concierge-v1");
+        } catch {}
         location.replace("/");
         return;
       }

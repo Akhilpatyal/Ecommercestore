@@ -4,6 +4,7 @@ import { useCompare, CompareBar, Watch, History } from "./Discovery";
 import { Estimate, Action } from "./Commerce";
 import Image, { getImageProps } from "next/image";
 import "./pantry.css";
+import Concierge from "./Concierge";
 import Bundle from "./Bundle";
 import dynamic from "next/dynamic";
 import "./model.css";
@@ -548,6 +549,15 @@ export default function Store({ selected, catalog }) {
             />
             <section className="reviews">
               <h2>Customer reviews</h2>
+              {catalog.digest && (
+                <aside className="reviewDigest">
+                  <strong>✳ Review highlights</strong>
+                  <p>{catalog.digest}</p>
+                  <small>
+                    Selected by Mora from the latest verified reviews.
+                  </small>
+                </aside>
+              )}
               {catalog.reviews.length === 0 ? (
                 <p>No published reviews yet.</p>
               ) : (
@@ -633,6 +643,12 @@ export default function Store({ selected, catalog }) {
         )}
       </main>
       <CompareBar compare={compare} />
+      <Concierge
+        key={selected}
+        selected={selected ? visible[0] : null}
+        account={account}
+        recent={recent}
+      />
       <Footer />
       {!selected && (
         <nav className="phoneNav" aria-label="Quick links">

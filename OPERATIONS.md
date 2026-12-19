@@ -38,3 +38,19 @@ Verified customers join from My account → Mora Circle. Enrollment is optional.
 - Admin adjustments use the member code. Each adjustment requires a customer-visible reason and a nonzero whole number between −1,000 and 1,000. Corrections should be separate entries with a reason. Check the adjustment history before retrying a request after a connection issue. Adjustments do not change tier spend.
 
 Apply migration 20261219000200_mora_circle before release. Run node circle.smoke.mjs only against an isolated local ecommerce database and preview on port 3102 in local mail mode. It temporarily toggles the local redemption switch, runs fixture purchases, checks balances and restores the switch. Do not roll back to a release without Circle processing while discounted purchases are open. Pausing redemptions keeps refund processing active.
+
+## Mora Concierge
+
+The shop works without a cloud API key. A local text classifier handles shopping intents. The catalog enforces published status, INR prices, availability and budget. Review highlights select sentences from up to 30 recent approved reviews, with separate excerpts for higher and lower ratings when available. They are excerpts and may be incomplete. The chat keeps eight exchanges in session storage in the current tab. Clear removes them. Past answers reflect prices at the time of the conversation.
+
+### Optional cloud interpretation
+
+In the server environment use one of these pairs, then restart locally or redeploy Vercel. Do not use NEXT_PUBLIC variables. Leave CONCIERGE_PROVIDER unset for local-only operation.
+
+- For Groq, set CONCIERGE_PROVIDER=groq and GROQ_API_KEY. The default model is openai/gpt-oss-20b.
+- For Gemini, set CONCIERGE_PROVIDER=gemini and GEMINI_API_KEY. The default model is gemini-3.1-flash-lite.
+- CONCIERGE_MODEL optionally overrides the selected model. Choose a model supporting JSON output on that provider. Check the project's usage and spending limits before enabling external requests.
+
+The cloud option is unchecked when the panel opens. When selected, only the shopper’s current question is submitted for search interpretation. The prompt may contain information entered by the shopper. Review the provider's data terms before enabling this option. The application sends no account records, previous messages, product reviews or order details with it. Provider failures or quota responses fall back to the local classifier. Model output can suggest an intent, keyword and maximum budget. Product links, prices and stock come from the store.
+
+Run npm test for local model and simulated provider checks. With the four-item Mora sample catalog and a local preview on port 3102, run node concierge.smoke.mjs for browser checks. To test a real provider, choose the cloud checkbox and use a nonpersonal query. A successful interpretation displays the provider name below the answer.

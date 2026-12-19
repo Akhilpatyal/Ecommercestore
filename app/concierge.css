@@ -1,0 +1,224 @@
+.pantry .askMora {
+  position: fixed;
+  z-index: 13;
+  right: clamp(14px, 2.5vw, 44px);
+  bottom: 24px;
+  background: #04362a;
+  color: #fff6e3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 40px;
+  font:
+    700 15px Lato,
+    sans-serif;
+  border: 1px solid #c4954a;
+  box-shadow: 0 6px 20px #19321c38;
+}
+.askMora span:first-child,
+.conciergeTop > span {
+  font: 28px/1 Georgia;
+  color: #efc679;
+}
+.pantry .concierge {
+  position: fixed;
+  inset: auto clamp(8px, 2vw, 36px) 12px auto;
+  margin: 0;
+  padding: 0;
+  width: min(424px, calc(100vw - 16px));
+  max-width: none;
+  height: min(655px, calc(100dvh - 24px));
+  max-height: none;
+  background: #fffbf4;
+  color: #07382c;
+  overflow: hidden;
+  border: 1px solid #bd9458;
+  border-radius: 24px;
+  box-shadow: 0 18px 72px #001f1833;
+}
+.concierge[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.concierge::backdrop {
+  background: #04261b45;
+}
+.conciergeTop {
+  display: flex;
+  align-items: center;
+  background: #063628;
+  color: #fff8e7;
+  padding: 17px;
+  gap: 10px;
+}
+.pantry .conciergeTop h2 {
+  margin: 0 auto 0 0;
+  font-size: 27px;
+  letter-spacing: -0.03em;
+}
+.conciergeTop button {
+  font-size: 14px;
+  padding: 3px;
+}
+.conciergeTop button:last-child {
+  font-size: 26px;
+}
+.chatBody {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  font-size: 15px;
+}
+.chatBody p {
+  margin: 6px 0 12px;
+  line-height: 1.45;
+}
+.chatWelcome strong {
+  font: 600 26px/1.1 var(--display);
+}
+.chatWelcome {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(124deg, #f6e4c8, #fff4df);
+}
+.chatWelcome p {
+  margin-bottom: 0;
+}
+.chatBody .asked {
+  background: #124737;
+  color: white;
+  border-radius: 16px 16px 3px 16px;
+  margin: 18px 0 12px auto;
+  padding: 10px 14px;
+  width: fit-content;
+  max-width: 88%;
+}
+.chatProduct {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  margin: 7px 0;
+  padding: 12px;
+}
+.chatProduct:hover {
+  border-color: #b57d30;
+}
+.chatProduct small {
+  display: block;
+  color: #825318;
+}
+.conciergeControls {
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+  padding: 15px;
+  min-width: 0;
+}
+.chatPrompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow: auto;
+  padding-block: 3px;
+}
+.chatPrompts button {
+  flex: none;
+  border: 1px solid #d8c29c;
+  font:
+    700 13px Lato,
+    sans-serif;
+  padding: 8px 10px;
+  border-radius: 32px;
+}
+.chatPrompts button:hover {
+  background: var(--tone);
+}
+.conciergeControls form {
+  display: flex;
+  align-items: center;
+  border: 1px solid #af9c7b;
+  border-radius: 28px;
+  padding: 4px;
+  background: white;
+}
+.conciergeControls form input {
+  background: none;
+  min-width: 0;
+  flex: 1;
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+}
+.conciergeControls form button {
+  border-radius: 100%;
+  background: var(--ink);
+  width: 40px;
+  height: 40px;
+  color: white;
+  font-size: 22px;
+}
+.conciergeControls small,
+.cloudOpt,
+.chatTurn > small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5d6055;
+}
+.reviewDigest {
+  background: #f6ebd9;
+  border-inline-start: 3px solid #a67330;
+  padding: 18px;
+  border-radius: 0 14px 14px 0;
+  overflow-wrap: anywhere;
+}
+.reviewDigest p {
+  margin: 6px 0 0;
+}
+@media (max-width: 760px) {
+  .pantry .askMora {
+    bottom: calc(81px + env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .pantry .askMora span:last-child {
+    display: none;
+  }
+  .pantry:has(.comparebar) .askMora {
+    bottom: calc(144px + env(safe-area-inset-bottom));
+  }
+  .pantry .concierge {
+    bottom: 8px;
+    height: min(670px, calc(100dvh - 16px));
+  }
+  .conciergeControls {
+    padding: 12px;
+    gap: 7px;
+  }
+  .chatBody {
+    padding: 14px;
+  }
+  .conciergeTop {
+    padding: 11px;
+    gap: 6px;
+  }
+  .pantry .conciergeTop h2 {
+    font-size: 23px;
+  }
+}
+@media (max-height: 500px) {
+  .chatPrompts,
+  .conciergeControls small {
+    display: none;
+  }
+  .conciergeControls {
+    padding: 6px;
+  }
+}

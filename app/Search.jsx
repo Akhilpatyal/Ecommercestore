@@ -53,7 +53,7 @@ export default function Search({ initial, children }) {
           visible && active >= 0 ? "match" + active : undefined
         }
         value={q}
-        placeholder="Name, category or SKU"
+        placeholder="Try coffee under ₹500"
         aria-label="Search products"
         onFocus={() => {
           setOpen(true);
