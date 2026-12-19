@@ -98,6 +98,7 @@ model GoogleIdentity {
 }
 
 model User {
+  circle CircleMember?
   emailPreference EmailPreference?
   googleIdentity GoogleIdentity?
   syncHistory  Boolean      @default(false)
@@ -258,4 +259,34 @@ model CampaignMail {
   sentAt DateTime?
 
   @@unique([userId, mode, topic, event])
+}
+
+model CircleMember {
+  userId String @id
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  code String @unique
+  sponsorId String?
+  referralOrder String? @unique
+  joinedAt DateTime @default(now())
+  entries CircleEntry[]
+}
+
+model CircleEntry {
+  id String @id
+  memberId String
+  member CircleMember @relation(fields:[memberId], references:[userId], onDelete:Cascade)
+  orderId String?
+  kind String
+  points Int
+  spend Int @default(0)
+  note String?
+  actor String?
+  createdAt DateTime @default(now())
+  @@index([memberId,createdAt])
+  @@index([orderId])
+}
+
+model CircleSettings {
+  id Int @id
+  redemption Boolean @default(false)
 }

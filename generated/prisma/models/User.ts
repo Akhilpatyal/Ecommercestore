@@ -240,6 +240,7 @@ export type UserWhereInput = {
   role?: Prisma.StringFilter<"User"> | string
   saved?: Prisma.IntNullableListFilter<"User">
   addresses?: Prisma.StringNullableListFilter<"User">
+  circle?: Prisma.XOR<Prisma.CircleMemberNullableScalarRelationFilter, Prisma.CircleMemberWhereInput> | null
   emailPreference?: Prisma.XOR<Prisma.EmailPreferenceNullableScalarRelationFilter, Prisma.EmailPreferenceWhereInput> | null
   googleIdentity?: Prisma.XOR<Prisma.GoogleIdentityNullableScalarRelationFilter, Prisma.GoogleIdentityWhereInput> | null
   interests?: Prisma.InterestListRelationFilter
@@ -259,6 +260,7 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   saved?: Prisma.SortOrder
   addresses?: Prisma.SortOrder
+  circle?: Prisma.CircleMemberOrderByWithRelationInput
   emailPreference?: Prisma.EmailPreferenceOrderByWithRelationInput
   googleIdentity?: Prisma.GoogleIdentityOrderByWithRelationInput
   interests?: Prisma.InterestOrderByRelationAggregateInput
@@ -281,6 +283,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.StringFilter<"User"> | string
   saved?: Prisma.IntNullableListFilter<"User">
   addresses?: Prisma.StringNullableListFilter<"User">
+  circle?: Prisma.XOR<Prisma.CircleMemberNullableScalarRelationFilter, Prisma.CircleMemberWhereInput> | null
   emailPreference?: Prisma.XOR<Prisma.EmailPreferenceNullableScalarRelationFilter, Prisma.EmailPreferenceWhereInput> | null
   googleIdentity?: Prisma.XOR<Prisma.GoogleIdentityNullableScalarRelationFilter, Prisma.GoogleIdentityWhereInput> | null
   interests?: Prisma.InterestListRelationFilter
@@ -332,6 +335,7 @@ export type UserCreateInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
@@ -351,6 +355,7 @@ export type UserUncheckedCreateInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceUncheckedCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
@@ -370,6 +375,7 @@ export type UserUpdateInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
@@ -389,6 +395,7 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUncheckedUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
@@ -612,6 +619,20 @@ export type UserUpdateOneRequiredWithoutEmailPreferenceNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEmailPreferenceInput, Prisma.UserUpdateWithoutEmailPreferenceInput>, Prisma.UserUncheckedUpdateWithoutEmailPreferenceInput>
 }
 
+export type UserCreateNestedOneWithoutCircleInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCircleInput, Prisma.UserUncheckedCreateWithoutCircleInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCircleInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCircleNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCircleInput, Prisma.UserUncheckedCreateWithoutCircleInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCircleInput
+  upsert?: Prisma.UserUpsertWithoutCircleInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCircleInput, Prisma.UserUpdateWithoutCircleInput>, Prisma.UserUncheckedUpdateWithoutCircleInput>
+}
+
 export type UserCreateWithoutCartInput = {
   syncHistory?: boolean
   verifiedAt?: Date | string | null
@@ -622,6 +643,7 @@ export type UserCreateWithoutCartInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
@@ -640,6 +662,7 @@ export type UserUncheckedCreateWithoutCartInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceUncheckedCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
@@ -674,6 +697,7 @@ export type UserUpdateWithoutCartInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
@@ -692,6 +716,7 @@ export type UserUncheckedUpdateWithoutCartInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUncheckedUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
@@ -710,6 +735,7 @@ export type UserCreateWithoutOrdersInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
@@ -728,6 +754,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceUncheckedCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
@@ -762,6 +789,7 @@ export type UserUpdateWithoutOrdersInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
@@ -780,6 +808,7 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUncheckedUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
@@ -798,6 +827,7 @@ export type UserCreateWithoutGoogleIdentityInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
   cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
@@ -816,6 +846,7 @@ export type UserUncheckedCreateWithoutGoogleIdentityInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
@@ -850,6 +881,7 @@ export type UserUpdateWithoutGoogleIdentityInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
@@ -868,6 +900,7 @@ export type UserUncheckedUpdateWithoutGoogleIdentityInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
@@ -886,6 +919,7 @@ export type UserCreateWithoutSessionsInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
@@ -904,6 +938,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceUncheckedCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
@@ -938,6 +973,7 @@ export type UserUpdateWithoutSessionsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
@@ -956,6 +992,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUncheckedUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
@@ -974,6 +1011,7 @@ export type UserCreateWithoutLinksInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
@@ -992,6 +1030,7 @@ export type UserUncheckedCreateWithoutLinksInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceUncheckedCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
@@ -1026,6 +1065,7 @@ export type UserUpdateWithoutLinksInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
@@ -1044,6 +1084,7 @@ export type UserUncheckedUpdateWithoutLinksInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUncheckedUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
@@ -1062,6 +1103,7 @@ export type UserCreateWithoutInterestsInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
@@ -1080,6 +1122,7 @@ export type UserUncheckedCreateWithoutInterestsInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedCreateNestedOneWithoutUserInput
   emailPreference?: Prisma.EmailPreferenceUncheckedCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
@@ -1114,6 +1157,7 @@ export type UserUpdateWithoutInterestsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
@@ -1132,6 +1176,7 @@ export type UserUncheckedUpdateWithoutInterestsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedUpdateOneWithoutUserNestedInput
   emailPreference?: Prisma.EmailPreferenceUncheckedUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
@@ -1150,6 +1195,7 @@ export type UserCreateWithoutEmailPreferenceInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestCreateNestedManyWithoutUserInput
   cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
@@ -1168,6 +1214,7 @@ export type UserUncheckedCreateWithoutEmailPreferenceInput = {
   role?: string
   saved?: Prisma.UserCreatesavedInput | number[]
   addresses?: Prisma.UserCreateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedCreateNestedOneWithoutUserInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
   interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
@@ -1202,6 +1249,7 @@ export type UserUpdateWithoutEmailPreferenceInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
@@ -1220,6 +1268,99 @@ export type UserUncheckedUpdateWithoutEmailPreferenceInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   saved?: Prisma.UserUpdatesavedInput | number[]
   addresses?: Prisma.UserUpdateaddressesInput | string[]
+  circle?: Prisma.CircleMemberUncheckedUpdateOneWithoutUserNestedInput
+  googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
+  interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
+  links?: Prisma.AccessLinkUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCircleInput = {
+  syncHistory?: boolean
+  verifiedAt?: Date | string | null
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  role?: string
+  saved?: Prisma.UserCreatesavedInput | number[]
+  addresses?: Prisma.UserCreateaddressesInput | string[]
+  emailPreference?: Prisma.EmailPreferenceCreateNestedOneWithoutUserInput
+  googleIdentity?: Prisma.GoogleIdentityCreateNestedOneWithoutUserInput
+  interests?: Prisma.InterestCreateNestedManyWithoutUserInput
+  cart?: Prisma.CartCreateNestedOneWithoutOwnerInput
+  links?: Prisma.AccessLinkCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  orders?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCircleInput = {
+  syncHistory?: boolean
+  verifiedAt?: Date | string | null
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  role?: string
+  saved?: Prisma.UserCreatesavedInput | number[]
+  addresses?: Prisma.UserCreateaddressesInput | string[]
+  emailPreference?: Prisma.EmailPreferenceUncheckedCreateNestedOneWithoutUserInput
+  googleIdentity?: Prisma.GoogleIdentityUncheckedCreateNestedOneWithoutUserInput
+  interests?: Prisma.InterestUncheckedCreateNestedManyWithoutUserInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutOwnerInput
+  links?: Prisma.AccessLinkUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCircleInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCircleInput, Prisma.UserUncheckedCreateWithoutCircleInput>
+}
+
+export type UserUpsertWithoutCircleInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCircleInput, Prisma.UserUncheckedUpdateWithoutCircleInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCircleInput, Prisma.UserUncheckedCreateWithoutCircleInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCircleInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCircleInput, Prisma.UserUncheckedUpdateWithoutCircleInput>
+}
+
+export type UserUpdateWithoutCircleInput = {
+  syncHistory?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  saved?: Prisma.UserUpdatesavedInput | number[]
+  addresses?: Prisma.UserUpdateaddressesInput | string[]
+  emailPreference?: Prisma.EmailPreferenceUpdateOneWithoutUserNestedInput
+  googleIdentity?: Prisma.GoogleIdentityUpdateOneWithoutUserNestedInput
+  interests?: Prisma.InterestUpdateManyWithoutUserNestedInput
+  cart?: Prisma.CartUpdateOneWithoutOwnerNestedInput
+  links?: Prisma.AccessLinkUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  orders?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCircleInput = {
+  syncHistory?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  saved?: Prisma.UserUpdatesavedInput | number[]
+  addresses?: Prisma.UserUpdateaddressesInput | string[]
+  emailPreference?: Prisma.EmailPreferenceUncheckedUpdateOneWithoutUserNestedInput
   googleIdentity?: Prisma.GoogleIdentityUncheckedUpdateOneWithoutUserNestedInput
   interests?: Prisma.InterestUncheckedUpdateManyWithoutUserNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutOwnerNestedInput
@@ -1296,6 +1437,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   saved?: boolean
   addresses?: boolean
+  circle?: boolean | Prisma.User$circleArgs<ExtArgs>
   emailPreference?: boolean | Prisma.User$emailPreferenceArgs<ExtArgs>
   googleIdentity?: boolean | Prisma.User$googleIdentityArgs<ExtArgs>
   interests?: boolean | Prisma.User$interestsArgs<ExtArgs>
@@ -1344,6 +1486,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"syncHistory" | "verifiedAt" | "id" | "email" | "name" | "passwordHash" | "role" | "saved" | "addresses", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  circle?: boolean | Prisma.User$circleArgs<ExtArgs>
   emailPreference?: boolean | Prisma.User$emailPreferenceArgs<ExtArgs>
   googleIdentity?: boolean | Prisma.User$googleIdentityArgs<ExtArgs>
   interests?: boolean | Prisma.User$interestsArgs<ExtArgs>
@@ -1359,6 +1502,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    circle: Prisma.$CircleMemberPayload<ExtArgs> | null
     emailPreference: Prisma.$EmailPreferencePayload<ExtArgs> | null
     googleIdentity: Prisma.$GoogleIdentityPayload<ExtArgs> | null
     interests: Prisma.$InterestPayload<ExtArgs>[]
@@ -1771,6 +1915,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  circle<T extends Prisma.User$circleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$circleArgs<ExtArgs>>): Prisma.Prisma__CircleMemberClient<runtime.Types.Result.GetResult<Prisma.$CircleMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   emailPreference<T extends Prisma.User$emailPreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailPreferenceArgs<ExtArgs>>): Prisma.Prisma__EmailPreferenceClient<runtime.Types.Result.GetResult<Prisma.$EmailPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   googleIdentity<T extends Prisma.User$googleIdentityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$googleIdentityArgs<ExtArgs>>): Prisma.Prisma__GoogleIdentityClient<runtime.Types.Result.GetResult<Prisma.$GoogleIdentityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   interests<T extends Prisma.User$interestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$interestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2206,6 +2351,25 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.circle
+ */
+export type User$circleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CircleMember
+   */
+  select?: Prisma.CircleMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CircleMember
+   */
+  omit?: Prisma.CircleMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CircleMemberInclude<ExtArgs> | null
+  where?: Prisma.CircleMemberWhereInput
 }
 
 /**

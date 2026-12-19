@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { currentUser } from "../../../lib/identity";
 import { prisma } from "../../../lib/prisma";
+import { CircleAdmin } from "../../Circle";
+import { enabled } from "../../../lib/circle.mjs";
 import { Action } from "../../Commerce";
 
 const day = 86400000;
@@ -55,6 +57,22 @@ async function Dashboard({ searchParams }) {
     }),
     prisma.$queryRaw`SELECT count(*)::int AS buyers, count(*) FILTER (WHERE purchases>1)::int AS repeat FROM (SELECT "userId",count(*) purchases FROM "Purchase" WHERE "userId" IS NOT NULL AND "paidAt" IS NOT NULL AND "totalPaise">refunded AND "createdAt">=${from} AND "createdAt"<${to} GROUP BY "userId") AS accounts`,
     prisma.$queryRaw`SELECT line->>'name' AS name,sum((line->>'quantity')::int)::float8 units FROM "Purchase",jsonb_array_elements(items) line WHERE "createdAt">=${from} AND "createdAt"<${to} AND "paidAt" IS NOT NULL AND refunded<"totalPaise" GROUP BY 1 ORDER BY 2 DESC LIMIT 8`,
+  ]);
+  const [active, count, entries] = await Promise.all([
+    enabled(prisma),
+    prisma.circleMember.count(),
+    prisma.circleEntry.findMany({
+      where: { kind: "Adjustment" },
+      orderBy: { createdAt: "desc" },
+      take: 15,
+      select: {
+        id: true,
+        createdAt: true,
+        points: true,
+        note: true,
+        member: { select: { code: true } },
+      },
+    }),
   ]);
   const sum = (field) => daily.reduce((n, row) => n + row[field], 0);
   const net = sum("gross") - sum("refunds"),
@@ -171,6 +189,7 @@ async function Dashboard({ searchParams }) {
           <meter min="0" max={top[0].units} value={r.units} />
         </div>
       ))}
+      <CircleAdmin active={active} count={count} entries={entries} />
       <h2>Promotions</h2>
       <Action action="coupon" label="Create coupon">
         <label>

@@ -77,9 +77,9 @@ export function OrderTools({ order: o, admin = false }) {
   const left = (o.totalPaise - o.refunded) / 100;
   return (
     <div className="orderTools">
-      {o.coupon && (
+      {o.discount > 0 && (
         <p>
-          {o.coupon} · saved ₹{o.discount / 100}
+          {o.coupon || "Mora Circle"} · saved ₹{o.discount / 100}
         </p>
       )}
       {!!o.refunded && <p>Refunded ₹{o.refunded / 100}</p>}

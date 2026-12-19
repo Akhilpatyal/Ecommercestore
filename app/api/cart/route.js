@@ -1,3 +1,4 @@
+import { balance, enabled, rewardSaving } from "../../../lib/circle.mjs";
 import { planAdditions, saveForLater } from "../../../lib/shopping.mjs";
 import { limited } from "../../../lib/limits";
 import { discount, ready, Invalid } from "../../../lib/commerce.mjs";
@@ -34,14 +35,17 @@ const snapshot = (rows) =>
   }));
 
 export async function GET(req) {
+  const owner = await currentUser(req.cookies);
+  const circlePoints =
+    owner?.verifiedAt && owner.role === "CUSTOMER" && (await enabled(prisma))
+      ? Math.max(0, (await balance(prisma, owner.id)).points)
+      : 0;
   return NextResponse.json({
     items: snapshot(
-      await load(
-        prisma,
-        await bagId(prisma, await currentUser(req.cookies), req.cookies),
-      ),
+      await load(prisma, await bagId(prisma, owner, req.cookies)),
     ),
     emailEnabled: Boolean(mailConfig(process.env)),
+    circlePoints,
     online: ready(),
   });
 }
@@ -136,17 +140,29 @@ export async function POST(req) {
             typeof body.coupon === "string"
               ? body.coupon.trim().toUpperCase()
               : "";
+          const pointsSaving = await rewardSaving(
+            tx,
+            owner,
+            body.points,
+            subtotal,
+            coupon,
+          );
           const saving = coupon
             ? discount(
                 await tx.coupon.findUnique({ where: { code: coupon } }),
                 subtotal,
               )
-            : 0;
+            : pointsSaving;
           const totalPaise = subtotal - saving;
           if (body.quote)
-            return NextResponse.json({ coupon, saving, totalPaise });
-          if (coupon && body.expected !== totalPaise)
-            return failure("Reapply coupon before checkout.", 409);
+            return NextResponse.json({
+              coupon,
+              saving,
+              totalPaise,
+              ...(pointsSaving ? { points: body.points } : {}),
+            });
+          if ((coupon || pointsSaving) && body.expected !== totalPaise)
+            return failure("Reapply your discount before checkout.", 409);
           const online = body.method === "ONLINE";
           if (online && (!owner?.verifiedAt || !ready()))
             return failure("Sign in with verified email to pay online.");
@@ -187,6 +203,16 @@ export async function POST(req) {
               totalPaise,
             },
           });
+          if (pointsSaving)
+            await tx.circleEntry.create({
+              data: {
+                id: "redeem:" + order.id,
+                orderId: order.id,
+                memberId: owner.id,
+                kind: "Redeemed",
+                points: -body.points,
+              },
+            });
           await tx.productChange.createMany({
             data: rows.map(({ productId, quantity, product }) => ({
               productId,

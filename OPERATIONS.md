@@ -26,3 +26,15 @@ Customers can choose five topics at /account#emails after verifying their email 
 - Watched products must be published, purchasable and in INR. Price emails are sent once per product and reduced price. Restock emails are sent once per product watched while unavailable.
 - Recommendations start two days after delivery and use another available item in the same category. Review invitations start after three days and skip reviewed products. Both consider the latest five delivered, unrefunded orders within 14 days.
 - Only bag lines updated and orders delivered since the most recent preference save qualify. A subscriber can receive at most one optional message per 24 hours. Delivery history is separate per mode. The unsubscribe page needs no login and a plain GET never changes preferences.
+
+## Mora Circle
+
+Verified customers join from My account → Mora Circle. Enrollment is optional. Purchases created before enrollment do not earn points. The program has no cash payout. Member, Gold, Platinum and Black are status labels based on net eligible spend, starting at ₹0, ₹5,000, ₹15,000 and ₹30,000 respectively. All tiers earn the same rate.
+
+- Each paid, delivered order earns one whole point per ₹50 of net payment, rounded down per order. Cash on delivery requires collection confirmation.
+- A first-time buyer can enter another member's code when joining. Both members earn 25 points once, on the first paid delivery worth at least ₹500. A refund below that threshold reverses both bonuses and does not reset eligibility.
+- Redemption starts **off**. A verified administrator can enable or pause it in Admin → Commerce → Mora Circle. Check the business margins before enabling. The checkout offers the maximum usable points at ₹1 per point, up to 20% of the subtotal. A coupon and points cannot be combined.
+- Redemption is recorded with the order. Cancellation or full refund restores all redeemed points. Partial refunds restore a cumulative proportional amount rounded down. Earned points and tier spend are recalculated when refunds succeed. A negative balance blocks redemption until future credits cover it.
+- Admin adjustments use the member code. Each adjustment requires a customer-visible reason and a nonzero whole number between −1,000 and 1,000. Corrections should be separate entries with a reason. Check the adjustment history before retrying a request after a connection issue. Adjustments do not change tier spend.
+
+Apply migration 20261219000200_mora_circle before release. Run node circle.smoke.mjs only against an isolated local ecommerce database and preview on port 3102 in local mail mode. It temporarily toggles the local redemption switch, runs fixture purchases, checks balances and restores the switch. Do not roll back to a release without Circle processing while discounted purchases are open. Pausing redemptions keeps refund processing active.

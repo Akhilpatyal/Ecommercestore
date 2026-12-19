@@ -68,7 +68,10 @@ export const ModelName = {
   CommerceEvent: 'CommerceEvent',
   Interest: 'Interest',
   EmailPreference: 'EmailPreference',
-  CampaignMail: 'CampaignMail'
+  CampaignMail: 'CampaignMail',
+  CircleMember: 'CircleMember',
+  CircleEntry: 'CircleEntry',
+  CircleSettings: 'CircleSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -332,6 +335,40 @@ export const CampaignMailScalarFieldEnum = {
 } as const
 
 export type CampaignMailScalarFieldEnum = (typeof CampaignMailScalarFieldEnum)[keyof typeof CampaignMailScalarFieldEnum]
+
+
+export const CircleMemberScalarFieldEnum = {
+  userId: 'userId',
+  code: 'code',
+  sponsorId: 'sponsorId',
+  referralOrder: 'referralOrder',
+  joinedAt: 'joinedAt'
+} as const
+
+export type CircleMemberScalarFieldEnum = (typeof CircleMemberScalarFieldEnum)[keyof typeof CircleMemberScalarFieldEnum]
+
+
+export const CircleEntryScalarFieldEnum = {
+  id: 'id',
+  memberId: 'memberId',
+  orderId: 'orderId',
+  kind: 'kind',
+  points: 'points',
+  spend: 'spend',
+  note: 'note',
+  actor: 'actor',
+  createdAt: 'createdAt'
+} as const
+
+export type CircleEntryScalarFieldEnum = (typeof CircleEntryScalarFieldEnum)[keyof typeof CircleEntryScalarFieldEnum]
+
+
+export const CircleSettingsScalarFieldEnum = {
+  id: 'id',
+  redemption: 'redemption'
+} as const
+
+export type CircleSettingsScalarFieldEnum = (typeof CircleSettingsScalarFieldEnum)[keyof typeof CircleSettingsScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -1,3 +1,4 @@
+import { syncCircle } from "../../../../lib/circle.mjs";
 import { after } from "next/server";
 import { currentUser } from "../../../../lib/identity";
 import { prisma } from "../../../../lib/prisma";
@@ -71,6 +72,7 @@ export async function POST(req) {
       await tx.orderStep.create({
         data: { actorId: actor.id, orderId: id, status },
       });
+      if (payment || status === "DELIVERED") await syncCircle(tx, id);
       if (payment)
         await queueOrderMail(tx, config, order, {
           kind: "payment",

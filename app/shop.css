@@ -498,3 +498,66 @@ summary {
 #emails form {
   margin-top: 20px;
 }
+
+.circleCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-radius: 16px;
+  padding: 24px;
+  background: linear-gradient(120deg, #043628, #184f3d);
+  color: #fff9e9;
+  border: 1px solid #b78337;
+  margin-bottom: 18px;
+}
+.circleCard span {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: #f6cf8e;
+}
+.circleCard strong,
+.circleCard h3 {
+  font:
+    normal 36px Georgia,
+    serif;
+  margin: 8px 0;
+}
+.circleCard p {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+.circleLine,
+.usePoints {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.circleLine {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.circleLine small {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 5px;
+}
+.circleAdmin,
+.usePoints {
+  padding: 18px;
+  background: #f8f0e3;
+  border-radius: 14px;
+  margin: 22px 0;
+}
+.usePoints {
+  font-size: 14px;
+}
+.usePoints button {
+  width: 100%;
+}
+.circleAdmin details p {
+  overflow-wrap: anywhere;
+}

@@ -107,3 +107,18 @@ export type EmailPreference = Prisma.EmailPreferenceModel
  *
  */
 export type CampaignMail = Prisma.CampaignMailModel
+/**
+ * Model CircleMember
+ *
+ */
+export type CircleMember = Prisma.CircleMemberModel
+/**
+ * Model CircleEntry
+ *
+ */
+export type CircleEntry = Prisma.CircleEntryModel
+/**
+ * Model CircleSettings
+ *
+ */
+export type CircleSettings = Prisma.CircleSettingsModel

@@ -414,7 +414,10 @@ export const ModelName = {
   CommerceEvent: 'CommerceEvent',
   Interest: 'Interest',
   EmailPreference: 'EmailPreference',
-  CampaignMail: 'CampaignMail'
+  CampaignMail: 'CampaignMail',
+  CircleMember: 'CircleMember',
+  CircleEntry: 'CircleEntry',
+  CircleSettings: 'CircleSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -430,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "cart" | "cartItem" | "purchase" | "googleIdentity" | "user" | "session" | "loginWindow" | "accessLink" | "orderMail" | "productChange" | "orderStep" | "coupon" | "review" | "commerceEvent" | "interest" | "emailPreference" | "campaignMail"
+    modelProps: "product" | "cart" | "cartItem" | "purchase" | "googleIdentity" | "user" | "session" | "loginWindow" | "accessLink" | "orderMail" | "productChange" | "orderStep" | "coupon" | "review" | "commerceEvent" | "interest" | "emailPreference" | "campaignMail" | "circleMember" | "circleEntry" | "circleSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1766,6 +1769,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CircleMember: {
+      payload: Prisma.$CircleMemberPayload<ExtArgs>
+      fields: Prisma.CircleMemberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CircleMemberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CircleMemberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>
+        }
+        findFirst: {
+          args: Prisma.CircleMemberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CircleMemberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>
+        }
+        findMany: {
+          args: Prisma.CircleMemberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>[]
+        }
+        create: {
+          args: Prisma.CircleMemberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>
+        }
+        createMany: {
+          args: Prisma.CircleMemberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CircleMemberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>[]
+        }
+        delete: {
+          args: Prisma.CircleMemberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>
+        }
+        update: {
+          args: Prisma.CircleMemberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>
+        }
+        deleteMany: {
+          args: Prisma.CircleMemberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CircleMemberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CircleMemberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>[]
+        }
+        upsert: {
+          args: Prisma.CircleMemberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleMemberPayload>
+        }
+        aggregate: {
+          args: Prisma.CircleMemberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCircleMember>
+        }
+        groupBy: {
+          args: Prisma.CircleMemberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CircleMemberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CircleMemberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CircleMemberCountAggregateOutputType> | number
+        }
+      }
+    }
+    CircleEntry: {
+      payload: Prisma.$CircleEntryPayload<ExtArgs>
+      fields: Prisma.CircleEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CircleEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CircleEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.CircleEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CircleEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>
+        }
+        findMany: {
+          args: Prisma.CircleEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>[]
+        }
+        create: {
+          args: Prisma.CircleEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>
+        }
+        createMany: {
+          args: Prisma.CircleEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CircleEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.CircleEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>
+        }
+        update: {
+          args: Prisma.CircleEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CircleEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CircleEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CircleEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.CircleEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.CircleEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCircleEntry>
+        }
+        groupBy: {
+          args: Prisma.CircleEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CircleEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CircleEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CircleEntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    CircleSettings: {
+      payload: Prisma.$CircleSettingsPayload<ExtArgs>
+      fields: Prisma.CircleSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CircleSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CircleSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.CircleSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CircleSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.CircleSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.CircleSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.CircleSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CircleSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.CircleSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>
+        }
+        update: {
+          args: Prisma.CircleSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.CircleSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CircleSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CircleSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.CircleSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CircleSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.CircleSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCircleSettings>
+        }
+        groupBy: {
+          args: Prisma.CircleSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CircleSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CircleSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CircleSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2050,6 +2275,40 @@ export const CampaignMailScalarFieldEnum = {
 } as const
 
 export type CampaignMailScalarFieldEnum = (typeof CampaignMailScalarFieldEnum)[keyof typeof CampaignMailScalarFieldEnum]
+
+
+export const CircleMemberScalarFieldEnum = {
+  userId: 'userId',
+  code: 'code',
+  sponsorId: 'sponsorId',
+  referralOrder: 'referralOrder',
+  joinedAt: 'joinedAt'
+} as const
+
+export type CircleMemberScalarFieldEnum = (typeof CircleMemberScalarFieldEnum)[keyof typeof CircleMemberScalarFieldEnum]
+
+
+export const CircleEntryScalarFieldEnum = {
+  id: 'id',
+  memberId: 'memberId',
+  orderId: 'orderId',
+  kind: 'kind',
+  points: 'points',
+  spend: 'spend',
+  note: 'note',
+  actor: 'actor',
+  createdAt: 'createdAt'
+} as const
+
+export type CircleEntryScalarFieldEnum = (typeof CircleEntryScalarFieldEnum)[keyof typeof CircleEntryScalarFieldEnum]
+
+
+export const CircleSettingsScalarFieldEnum = {
+  id: 'id',
+  redemption: 'redemption'
+} as const
+
+export type CircleSettingsScalarFieldEnum = (typeof CircleSettingsScalarFieldEnum)[keyof typeof CircleSettingsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2343,6 +2602,9 @@ export type GlobalOmitConfig = {
   interest?: Prisma.InterestOmit
   emailPreference?: Prisma.EmailPreferenceOmit
   campaignMail?: Prisma.CampaignMailOmit
+  circleMember?: Prisma.CircleMemberOmit
+  circleEntry?: Prisma.CircleEntryOmit
+  circleSettings?: Prisma.CircleSettingsOmit
 }
 
 /* Types for Logging */

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { BagAction, ShareList } from "./Shopping";
 import EmailPreferences from "./EmailPreferences";
+import { Circle } from "../Circle";
 import SignIn from "./SignIn";
 import Google from "./Google";
 import { OrderTools } from "../Commerce";
@@ -134,6 +135,7 @@ export default function Account() {
               <Google link />
             ))}
           <a href="#orders">Orders</a>
+          {user.role === "CUSTOMER" && <a href="#circle">Mora Circle</a>}
           <a href="#saved">Wishlist</a>
           <a href="#alerts">Product alerts</a>
           <a href="#emails">Email preferences</a>
@@ -196,6 +198,9 @@ export default function Account() {
               </details>
             ))}
           </section>
+          {user.role === "CUSTOMER" && (
+            <Circle verified={Boolean(user.verifiedAt)} />
+          )}
           <Preferences />
           <EmailPreferences verified={Boolean(user.verifiedAt)} />
           <section id="saved">

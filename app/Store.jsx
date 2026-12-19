@@ -236,6 +236,7 @@ async function request(path, data) {
 export default function Store({ selected, catalog }) {
   const router = useRouter();
   const compare = useCompare();
+  const [points, setPoints] = useState(0);
   const [quote, setQuote] = useState(null),
     [coupon, setCoupon] = useState(""),
     [online, setOnline] = useState(false),
@@ -296,6 +297,7 @@ export default function Store({ selected, catalog }) {
 
         if (live) {
           setOnline(bag.online);
+          setPoints(bag.circlePoints || 0);
           setEmailEnabled(bag.emailEnabled);
           setItems(bag.items);
           if (location.hash === "#bag" && dialog.current) {
@@ -337,6 +339,7 @@ export default function Store({ selected, catalog }) {
       setItems(result.items);
       if (result.order) {
         setDraft({});
+        setPoints((n) => Math.max(0, n - (data.points || 0)));
         setOrder(result.order);
         setMethod(result.online ? "ONLINE" : "COD");
         open("done");
@@ -351,6 +354,7 @@ export default function Store({ selected, catalog }) {
   }
   const count = items.reduce((n, i) => n + i.quantity, 0);
   const total = items.reduce((n, i) => n + i.pricePaise * i.quantity, 0);
+  const redeem = Math.min(points, Math.floor(total / 500));
   return (
     <div className="pantry">
       <ShopBar
@@ -812,16 +816,20 @@ export default function Store({ selected, catalog }) {
                       e.preventDefault();
                       setError("");
                       try {
+                        setBusy(true);
                         setQuote(
                           await request("cart", { quote: true, items, coupon }),
                         );
                       } catch (e) {
                         setError(e.message);
+                      } finally {
+                        setBusy(false);
                       }
                     }}
                   >
                     <input
                       aria-label="Coupon code"
+                      disabled={busy}
                       placeholder="Coupon code"
                       value={coupon}
                       onChange={(e) => {
@@ -829,10 +837,56 @@ export default function Store({ selected, catalog }) {
                         setQuote(null);
                       }}
                     />
-                    <button className="add">Apply code</button>
+                    <button className="add" disabled={busy}>
+                      Apply code
+                    </button>
                   </form>
                 )}
-                {quote?.saving > 0 && <p>Discount −{money(quote.saving)}</p>}
+                {step === "checkout" && redeem > 0 && (
+                  <div className="usePoints">
+                    <strong>✳ Mora Circle</strong>
+                    <span>{points} points available</span>
+                    <button
+                      className="add"
+                      type="button"
+                      disabled={busy}
+                      onClick={async () => {
+                        setError("");
+                        if (quote?.points) {
+                          setQuote(null);
+                          return;
+                        }
+                        setBusy(true);
+                        try {
+                          const price = await request("cart", {
+                            quote: true,
+                            items,
+                            points: redeem,
+                          });
+                          setCoupon("");
+                          setQuote(price);
+                        } catch (e) {
+                          setError(e.message);
+                        } finally {
+                          setBusy(false);
+                        }
+                      }}
+                    >
+                      {quote?.points
+                        ? "Remove points"
+                        : "Use " +
+                          redeem +
+                          " pts instead · −" +
+                          money(redeem * 100)}
+                    </button>
+                  </div>
+                )}
+                {quote?.saving > 0 && (
+                  <p>
+                    {quote.points ? "Circle points" : "Discount"} −
+                    {money(quote.saving)}
+                  </p>
+                )}
                 <h3 className="bagTotal">
                   Total <span>{money(quote?.totalPaise ?? total)}</span>
                 </h3>
@@ -853,6 +907,7 @@ export default function Store({ selected, catalog }) {
                         checkout: true,
                         method,
                         coupon: quote?.coupon,
+                        points: quote?.points,
                         expected: quote?.totalPaise,
                         items,
                       });
