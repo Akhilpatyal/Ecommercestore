@@ -1,3 +1,4 @@
+import { planAdditions, saveForLater } from "../../../lib/shopping.mjs";
 import { limited } from "../../../lib/limits";
 import { discount, ready, Invalid } from "../../../lib/commerce.mjs";
 import { bagId } from "../../../lib/bags";
@@ -89,6 +90,21 @@ export async function POST(req) {
         : "";
     if (receiptEmail !== "" && !validRecipient(receiptEmail))
       return failure("Enter a valid email address or leave it blank.");
+    async function respond(tx, id, item) {
+      const response = NextResponse.json({
+        items: snapshot(await load(tx, id)),
+        item,
+      });
+      if (!owner)
+        response.cookies.set("cart_id", id, {
+          httpOnly: true,
+          sameSite: "lax",
+          secure: req.nextUrl.protocol === "https:",
+          path: "/",
+          maxAge: 2592000,
+        });
+      return response;
+    }
     const response = await commitCart(
       async (tx) => {
         let id = await bagId(tx, owner, req.cookies);
@@ -187,6 +203,31 @@ export async function POST(req) {
           await tx.cartItem.deleteMany({ where: { cartId: id } });
           return NextResponse.json({ order: order.id, items: [], online });
         }
+        if (body.action === "saveLater") {
+          const saved = await saveForLater(tx, owner, id, body);
+          return NextResponse.json({
+            items: snapshot(await load(tx, id)),
+            saved,
+          });
+        }
+        if (body.action === "bundle" || body.action === "reorder") {
+          const additions = await planAdditions(
+            tx,
+            owner,
+            body,
+            await load(tx, id),
+          );
+          if (!id)
+            id = (await tx.cart.create({ data: { userId: owner?.id } })).id;
+          for (const { productId, quantity } of additions) {
+            await tx.cartItem.upsert({
+              where: { cartId_productId: { cartId: id, productId } },
+              create: { cartId: id, productId, quantity },
+              update: { quantity },
+            });
+          }
+          return respond(tx, id);
+        }
         const { productId, delta = 1 } = body;
         if (
           !Number.isInteger(productId) ||
@@ -224,19 +265,7 @@ export async function POST(req) {
             create: { cartId: id, productId, quantity },
             update: { quantity },
           });
-        const res = NextResponse.json({
-          items: snapshot(await load(tx, id)),
-          item: { productId, quantity },
-        });
-        if (!owner)
-          res.cookies.set("cart_id", id, {
-            httpOnly: true,
-            sameSite: "lax",
-            secure: req.nextUrl.protocol === "https:",
-            path: "/",
-            maxAge: 2592000,
-          });
-        return res;
+        return respond(tx, id, { productId, quantity });
       },
       { isolationLevel: "Serializable" },
     );

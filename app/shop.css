@@ -453,3 +453,27 @@ summary {
     padding: 12px 0;
   }
 }
+
+.shareList {
+  background: var(--tone);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.shareList input {
+  width: 100%;
+  min-width: 0;
+}
+.shareList button {
+  margin-top: 10px;
+}
+.wishEntry {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.wishEntry a {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}

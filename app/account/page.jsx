@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { BagAction, ShareList } from "./Shopping";
 import SignIn from "./SignIn";
 import Google from "./Google";
 import { OrderTools } from "../Commerce";
@@ -188,6 +189,7 @@ export default function Account() {
                   </p>
                 ))}
                 <p>{o.address}</p>
+                <BagAction orderId={o.id} />
                 <OrderTools order={o} />
               </details>
             ))}
@@ -195,12 +197,19 @@ export default function Account() {
           <Preferences />
           <section id="saved">
             <h2>Wishlist</h2>
+            <ShareList
+              key={data.saved.map((p) => p.id).join(",")}
+              products={data.saved}
+            />
             {!data.saved.length && (
               <Link href="/products">Explore products to save →</Link>
             )}
             {data.saved.map((p) => (
-              <div className="line" key={p.id}>
-                <Link href={"/products/" + p.id}>{p.name}</Link>
+              <div className="line wishEntry" key={p.id}>
+                <Link href={"/products/" + p.id}>
+                  {p.name} {p.variantName}
+                </Link>
+                <BagAction productId={p.id} />
                 <button
                   disabled={busy}
                   className="add"

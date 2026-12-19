@@ -538,3 +538,111 @@
     animation: pantryEnter 0.4s ease-out both;
   }
 }
+
+.pantry .quickButton {
+  color: var(--ink);
+  background: #f7f0e3;
+  padding: 10px;
+  letter-spacing: 0.04em;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+.pantry .quickButton:hover {
+  background: var(--ink);
+  color: white;
+}
+.quickBody {
+  clear: both;
+  padding-top: 8px;
+}
+.quickBody .art {
+  height: clamp(155px, 30svh, 280px);
+  width: 100%;
+  background: linear-gradient(135deg, #fff4e0, #eddcc4);
+}
+.quickBody h2 {
+  margin: 10px 0;
+}
+.quickBody p {
+  max-height: 20svh;
+  overflow: auto;
+}
+.quickActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+.quickActions .add {
+  background: var(--ink);
+  color: white;
+  padding: 13px 20px;
+}
+.orderPanel .row .later {
+  display: inline-block;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+  color: #724314;
+  text-decoration: underline;
+  padding: 6px 0;
+  text-transform: none;
+}
+.orderPanel [role="status"] a {
+  text-decoration: underline;
+}
+.pantry .sharedTitle h1 {
+  font: 600 clamp(32px, 4vw, 56px)/1 var(--display);
+  margin: 32px 0 10px;
+}
+.brewSet {
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 6%;
+  padding: clamp(18px, 3vw, 44px);
+  margin: 28px auto;
+  border: 1px solid #d8bb8d;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #f7ead4, #fffaf0);
+}
+.brewSet h2 {
+  margin: 0;
+}
+.bundleLines label {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+  padding: 12px 0;
+  align-items: center;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+}
+.bundleLines input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.bundleLines strong {
+  margin-left: auto;
+}
+.bundleLines .pill {
+  width: 100%;
+  margin-top: 20px;
+}
+@media (max-width: 700px) {
+  .brewSet {
+    grid-template-columns: 100%;
+    gap: 0;
+  }
+  .brewSet p {
+    margin: 8px 0;
+  }
+  .orderPanel .row .later {
+    font-size: 12px;
+  }
+}

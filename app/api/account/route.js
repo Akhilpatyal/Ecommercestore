@@ -59,7 +59,7 @@ export async function GET(req) {
     }),
     prisma.product.findMany({
       where: { id: { in: user.saved }, published: true },
-      select: { id: true, name: true },
+      select: { id: true, name: true, variantName: true },
     }),
   ]);
   const googleEnabled = Boolean(googleConfig()) && user.role === "CUSTOMER";

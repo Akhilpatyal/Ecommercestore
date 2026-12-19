@@ -4,6 +4,7 @@ import { useCompare, CompareBar, Watch, History } from "./Discovery";
 import { Estimate, Action } from "./Commerce";
 import Image, { getImageProps } from "next/image";
 import "./pantry.css";
+import Bundle from "./Bundle";
 import dynamic from "next/dynamic";
 import "./model.css";
 import { useEffect, useRef, useState } from "react";
@@ -247,6 +248,10 @@ export default function Store({ selected, catalog }) {
     [step, setStep] = useState("bag"),
     [order, setOrder] = useState("");
   const dialog = useRef(null);
+  const [preview, setPreview] = useState(null);
+  const [draft, setDraft] = useState({});
+  const [savedLater, setSavedLater] = useState("");
+  const [bundleError, setBundleError] = useState("");
   const home = usePathname() === "/";
   const [account, setAccount] = useState(null),
     [pin, setPin] = useState(""),
@@ -293,6 +298,14 @@ export default function Store({ selected, catalog }) {
           setOnline(bag.online);
           setEmailEnabled(bag.emailEnabled);
           setItems(bag.items);
+          if (location.hash === "#bag" && dialog.current) {
+            history.replaceState(
+              history.state,
+              "",
+              location.pathname + location.search,
+            );
+            open("bag");
+          }
           setBusy(false);
         }
       })
@@ -305,24 +318,33 @@ export default function Store({ selected, catalog }) {
   }, [selected]);
   function open(next) {
     setStep(next);
-    dialog.current.showModal();
+    if (!dialog.current.open) dialog.current.showModal();
+    dialog.current.scrollTop = 0;
   }
   async function change(data, checkout = false) {
     setBusy(true);
     setError("");
+    setBundleError("");
+    setSavedLater("");
     try {
       const result = await request("cart", data);
+      if (result.saved) {
+        setAccount((current) => current && { ...current, saved: result.saved });
+        setSavedLater("Product saved to your wishlist.");
+      }
       setQuote(null);
       setCoupon("");
       setItems(result.items);
       if (result.order) {
+        setDraft({});
         setOrder(result.order);
         setMethod(result.online ? "ONLINE" : "COD");
         open("done");
       } else open(checkout ? "checkout" : "bag");
       if (result.order) router.refresh();
     } catch (e) {
-      setError(e.message);
+      if (data.action === "bundle") setBundleError(e.message);
+      else setError(e.message);
     } finally {
       setBusy(false);
     }
@@ -340,10 +362,20 @@ export default function Store({ selected, catalog }) {
         pin={pin}
         setPin={setPin}
       />
-      <main className={!home && !selected ? "results" : ""}>
+      <main className={!home && !selected && !catalog.shared ? "results" : ""}>
         {!selected ? (
           <>
-            {home ? (
+            {catalog.shared ? (
+              <div className="sharedTitle">
+                <h1>Shared wishlist</h1>
+                <p>
+                  Prices and availability are current.{" "}
+                  {catalog.missing > 0
+                    ? "Some products are no longer listed."
+                    : ""}
+                </p>
+              </div>
+            ) : home ? (
               <>
                 <Hero products={visible} />
                 <div className="shelf" id="shop">
@@ -399,6 +431,19 @@ export default function Store({ selected, catalog }) {
                 >
                   <ProductPhoto product={p} />
                 </Link>
+              )}
+              {!selected && (
+                <button
+                  className="quickButton"
+                  aria-label={"Quick view " + p.name}
+                  onClick={() => {
+                    setPreview(p);
+                    setError("");
+                    open("quick");
+                  }}
+                >
+                  Quick view
+                </button>
               )}
               <div className="productInfo">
                 <div className="meta">
@@ -488,26 +533,36 @@ export default function Store({ selected, catalog }) {
           ))}
         </div>
         {selected ? (
-          <section className="reviews">
-            <h2>Customer reviews</h2>
-            {catalog.reviews.length === 0 ? (
-              <p>No published reviews yet.</p>
-            ) : (
-              catalog.reviews.map((r) => (
-                <article key={r.id}>
-                  <strong>{r.stars} ★ · Verified purchase</strong>
-                  <p>{r.body}</p>
-                  {account?.verifiedEmail && (
-                    <Action action="report" id={r.id} label="Report review" />
-                  )}
-                </article>
-              ))
-            )}
-            <p>
-              Review delivered purchases in{" "}
-              <Link href="/account">My orders</Link>.
-            </p>
-          </section>
+          <>
+            {" "}
+            <Bundle
+              key={selected}
+              catalog={catalog}
+              busy={busy}
+              add={change}
+              error={bundleError}
+            />
+            <section className="reviews">
+              <h2>Customer reviews</h2>
+              {catalog.reviews.length === 0 ? (
+                <p>No published reviews yet.</p>
+              ) : (
+                catalog.reviews.map((r) => (
+                  <article key={r.id}>
+                    <strong>{r.stars} ★ · Verified purchase</strong>
+                    <p>{r.body}</p>
+                    {account?.verifiedEmail && (
+                      <Action action="report" id={r.id} label="Report review" />
+                    )}
+                  </article>
+                ))
+              )}
+              <p>
+                Review delivered purchases in{" "}
+                <Link href="/account">My orders</Link>.
+              </p>
+            </section>
+          </>
         ) : null}
         {home && (
           <>
@@ -548,7 +603,9 @@ export default function Store({ selected, catalog }) {
             </section>
           </>
         )}
-        {!selected && !home && <Pagination catalog={catalog} />}
+        {!selected && !home && !catalog.shared && (
+          <Pagination catalog={catalog} />
+        )}
         <History account={account} selected={selected} home={home} />
         {catalog.together?.length > 0 && (
           <section className="related">
@@ -613,7 +670,27 @@ export default function Store({ selected, catalog }) {
         >
           ×
         </button>
-        {step === "story" ? (
+        {step === "quick" && preview ? (
+          <div className="quickBody">
+            <div className="art">
+              <ProductPhoto key={preview.id} product={preview} />
+            </div>
+            <div className="meta">{preview.brand || preview.category}</div>
+            <h2 id="order-title">
+              {preview.name} {preview.variantName}
+            </h2>
+            <strong>{money(preview.pricePaise, preview.currency)}</strong>
+            {preview.description && <p>{preview.description}</p>}
+            <div className="quickActions">
+              <Link href={"/products/" + preview.id}>Full details →</Link>
+              <Add
+                product={preview}
+                busy={busy}
+                add={(productId) => change({ productId })}
+              />
+            </div>
+          </div>
+        ) : step === "story" ? (
           <>
             <h2 id="order-title">Our story</h2>
             <p>
@@ -649,6 +726,11 @@ export default function Store({ selected, catalog }) {
         ) : (
           <>
             <h2 id="order-title">{step === "bag" ? "Your bag" : "Checkout"}</h2>
+            {step === "bag" && savedLater && (
+              <p role="status">
+                {savedLater} <Link href="/account#saved">View wishlist →</Link>
+              </p>
+            )}
             {!items.length ? (
               <div className="emptyBag">
                 <Icon name="bag" />
@@ -676,6 +758,26 @@ export default function Store({ selected, catalog }) {
                     <span>
                       {i.name}
                       <small>{money(i.pricePaise)} each</small>
+                      {step === "bag" &&
+                        (account ? (
+                          <button
+                            className="later"
+                            disabled={busy}
+                            onClick={() =>
+                              change({
+                                action: "saveLater",
+                                productId: i.productId,
+                                quantity: i.quantity,
+                              })
+                            }
+                          >
+                            Save for later
+                          </button>
+                        ) : (
+                          <Link className="later" href="/account">
+                            Sign in to save
+                          </Link>
+                        ))}
                     </span>
                     <div className="quantity">
                       {step === "bag" && (
@@ -760,7 +862,7 @@ export default function Store({ selected, catalog }) {
                     <input
                       autoComplete="name"
                       aria-label="Full name"
-                      defaultValue={account?.name}
+                      defaultValue={draft.customer ?? account?.name}
                       name="customer"
                       placeholder="Full name"
                       required
@@ -770,6 +872,7 @@ export default function Store({ selected, catalog }) {
                       autoComplete="tel-national"
                       aria-label="Phone"
                       name="phone"
+                      defaultValue={draft.phone}
                       type="tel"
                       placeholder="10-digit mobile number"
                       pattern="[0-9]{10}"
@@ -784,6 +887,7 @@ export default function Store({ selected, catalog }) {
                           autoComplete="email"
                           aria-label="Email for order updates (optional)"
                           name="receiptEmail"
+                          defaultValue={draft.receiptEmail}
                           maxLength={254}
                           placeholder="Email for updates (optional)"
                         />
@@ -811,6 +915,7 @@ export default function Store({ selected, catalog }) {
                           : "Delivery address, city and PIN code"
                       }
                       name="address"
+                      defaultValue={draft.address}
                       minLength={10}
                       maxLength={500}
                       required
@@ -833,11 +938,26 @@ export default function Store({ selected, catalog }) {
                       className="pill"
                       disabled={busy || (!!coupon && !quote)}
                     >
-                      {method === "ONLINE"
-                        ? "Place order · Pay online"
-                        : "Place order · Cash on delivery"}
+                      {busy
+                        ? "Placing order…"
+                        : (method === "ONLINE"
+                            ? "Place order · Pay online"
+                            : "Place order · Cash on delivery") +
+                          " · " +
+                          money(quote?.totalPaise ?? total)}
                     </button>
-                    <button type="button" onClick={() => setStep("bag")}>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={(e) => {
+                        setDraft(
+                          Object.fromEntries(
+                            new FormData(e.currentTarget.form),
+                          ),
+                        );
+                        open("bag");
+                      }}
+                    >
                       Back to bag
                     </button>
                   </form>
